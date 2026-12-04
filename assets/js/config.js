@@ -1,8 +1,8 @@
 /* The one place for site settings. Leave a value empty ('') and the button or
    block that needs it is hidden (or shows "coming soon") — nothing breaks. */
 window.INVOICEO = {
-  version: '1.0.14',
-  releaseDate: '17 November 2026',
+  version: '1.0.15',
+  releaseDate: '4 December 2026',
 
   // WhatsApp number with country code, digits only, e.g. '919876543210'.
   whatsapp: '919025537550',
@@ -37,5 +37,5 @@ window.INVOICEO = {
   liveDownloads: { repo: 'Maddy-1303/invoiceo' },
 
   // Installer sizes shown on the Download page, e.g. '28 MB'. Empty = not shown.
-  sizes: { windows: '18.7 MB', mac: '32.7 MB', linuxDeb: '23.6 MB', linuxAppImage: '28.4 MB' }
+  sizes: { windows: '18.7 MB', mac: '32.8 MB', linuxDeb: '23.7 MB', linuxAppImage: '28.5 MB' }
 };
