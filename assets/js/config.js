@@ -12,7 +12,9 @@ window.INVOICEO = {
     support: 'https://docs.google.com/forms/d/e/1FAIpQLSc6HAtInB-gJv9T2vwfLHoy26V2T-jTh83cMCBbuY889UwOuA/viewform',
     customization: 'https://docs.google.com/forms/d/e/1FAIpQLSeUgqmkyVSTjPFYT8p42ocNIHXM0q9JrbXWu7OyNOYHXC9DZQ/viewform',
     customizationEmbed: 'https://docs.google.com/forms/d/e/1FAIpQLSeUgqmkyVSTjPFYT8p42ocNIHXM0q9JrbXWu7OyNOYHXC9DZQ/viewform?embedded=true',
-    feedback: 'https://docs.google.com/forms/d/e/1FAIpQLScAyP1dcMYSECr67mjOiol7-JUWVEguaB719En9OMwbfDOPtg/viewform'
+    feedback: 'https://docs.google.com/forms/d/e/1FAIpQLScAyP1dcMYSECr67mjOiol7-JUWVEguaB719En9OMwbfDOPtg/viewform',
+    // Multi-PC and cloud sync requests (the strip above the header). Empty = the strip is hidden.
+    multipc: 'https://docs.google.com/forms/d/e/1FAIpQLSdKf6oXPLTrE6a9MLZ051T5RaZblv7dabaUhI20nVJm2JLXEQ/viewform'
   },
 
   // The download form (an email or a phone / WhatsApp number before the first download; not an account).

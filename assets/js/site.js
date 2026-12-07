@@ -158,6 +158,24 @@
     }
   });
 
+  // The strip above the header (Multi-PC and cloud sync): closing it is remembered in this browser;
+  // a click on it is counted (when analytics is on) as multipc_bar_click.
+  (function () {
+    var bar = document.querySelector('[data-announce]');
+    if (!bar) return;
+    var KEY = 'invoiceo-announce-multipc';
+    try { if (window.localStorage.getItem(KEY) === '1') bar.classList.add('hidden'); } catch (e) {}
+    var x = bar.querySelector('[data-announce-close]');
+    if (x) x.addEventListener('click', function () {
+      bar.classList.add('hidden');
+      try { window.localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+    var pill = bar.querySelector('.announce-pill');
+    if (pill) pill.addEventListener('click', function () {
+      if (typeof window.gtag === 'function') window.gtag('event', 'multipc_bar_click', { page_path: location.pathname, transport_type: 'beacon' });
+    });
+  })();
+
   // WhatsApp
   var wa = String(C.whatsapp || '').replace(/\D/g, '');
   document.querySelectorAll('[data-whatsapp]').forEach(function (el) {
