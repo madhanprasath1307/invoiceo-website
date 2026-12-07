@@ -347,6 +347,32 @@
     toast.querySelector('button').addEventListener('click', function () { toast.remove(); toast = null; });
   }
 
+  // Windows installer (English site): the visitor lands on the "Windows shows a blue warning? Here is what
+  // to do" steps (download.html#windows-warning), because the unsigned installer will show that warning,
+  // and the download starts there. On the Download page it starts at once and scrolls to the steps.
+  // The download is started the way it always was (the page goes to the installer's address, which saves
+  // the file and leaves the page where it is). The Tamil and Hindi pages keep their steps on the page itself.
+  var WIN_KEY = 'invoiceo-win-help-dl';
+  function windowsHelpFlow(href) {
+    var target = document.getElementById(T.warnAnchor);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { window.history.replaceState(null, '', '#' + T.warnAnchor); } catch (e) {}
+      window.setTimeout(function () { window.location.href = href; }, 400);
+      return;
+    }
+    var stored = false;
+    try { window.sessionStorage.setItem(WIN_KEY, href); stored = true; } catch (e) {}
+    window.location.href = stored ? T.stepsPage + '#' + T.warnAnchor : href;
+  }
+  (function () {
+    var href = null;
+    try { href = window.sessionStorage.getItem(WIN_KEY); window.sessionStorage.removeItem(WIN_KEY); } catch (e) {}
+    if (href && /^https:\/\/github\.com\//.test(href) && installer(href) && T.warnAnchor && document.getElementById(T.warnAnchor)) {
+      window.setTimeout(function () { window.location.href = href; }, 800);
+    }
+  })();
+
   // Analytics: only when an ID is set in config.js, never on a local preview, and only after the visitor presses Accept in the
   // cookie box. Until then no analytics script is loaded and no cookie is set. The choice is kept in this browser (localStorage).
   var CC_KEY = 'invoiceo-cookie-choice';
@@ -558,8 +584,9 @@
   var L = T.lead;
   var gate = null, gateFor = null, gateOpener = null, gateBusy = false, gateTried = false;
   function startDownload(href, file, where, form) {
-    showHelp(file.platform);
     track('download_click', { platform: file.platform, file_name: file.file, placement: where, detected_os: os, lead_form: form });
+    if (file.platform === 'windows' && T.warnAnchor) { windowsHelpFlow(href); return; }
+    showHelp(file.platform);
     window.location.href = href;
   }
   function gateClose(how) {
@@ -710,8 +737,9 @@
         gateOpen(a, file);
         return;
       }
-      showHelp(file.platform);
       track('download_click', { platform: file.platform, file_name: file.file, placement: placement(a), detected_os: os, lead_form: leadUrl ? 'skipped' : 'off' });
+      if (file.platform === 'windows' && T.warnAnchor) { e.preventDefault(); windowsHelpFlow(href); return; }
+      showHelp(file.platform);
     } else if (/\/download\.html(?:[?#]|$)|#download$/.test(href)) {
       track('download_page_click', {
         placement: placement(a),
