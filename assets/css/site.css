@@ -2228,10 +2228,11 @@ html[lang="ta"] .dl-live-tag b, html[lang="hi"] .dl-live-tag b { letter-spacing:
 /* ── Announcement strip above the header (Multi-PC billing, links to a Google Form) ── */
 .announce { position: relative; background: #05070d; border-bottom: 1px solid #1c2740; padding: 9px 48px 9px var(--gutter); display: flex; justify-content: center; }
 .announce-link { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px 12px; max-width: 100%; color: #fff; text-decoration: none; font-size: 15px; line-height: 1.4; font-weight: 600; }
-.announce-tag { position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 9px; border-radius: 999px; background: linear-gradient(135deg, #ffd45a, #ff9f1c 55%, #ff6b4a); color: #2a1500; font-size: 12px; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; box-shadow: 0 0 12px rgba(255, 159, 28, 0.55); animation: announce-glow 2.4s ease-in-out infinite; }
+.announce-tag { position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 9px; border-radius: 999px; background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #ffd93b, #2ee59d, #22b8ff, #7c5cff, #e14bff, #ff3b5c); background-size: 300% 100%; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); font-size: 12px; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; box-shadow: 0 0 12px rgba(124, 92, 255, 0.55); animation: announce-rainbow 4s linear infinite, announce-glow 2.4s ease-in-out infinite; }
 .announce-tag::before { content: "\2726"; font-size: 12px; line-height: 1; }
-.announce-tag::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent); transform: skewX(-20deg); animation: announce-shine 3.6s ease-in-out infinite; }
-@keyframes announce-glow { 0%, 100% { box-shadow: 0 0 6px rgba(255, 159, 28, 0.35); } 50% { box-shadow: 0 0 16px rgba(255, 159, 28, 0.8); } }
+.announce-tag::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.7), transparent); transform: skewX(-20deg); animation: announce-shine 3.6s ease-in-out infinite; }
+@keyframes announce-rainbow { to { background-position: -300% 0; } }
+@keyframes announce-glow { 0%, 100% { box-shadow: 0 0 6px rgba(124, 92, 255, 0.35); } 50% { box-shadow: 0 0 16px rgba(34, 184, 255, 0.75); } }
 @keyframes announce-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
 @media (prefers-reduced-motion: reduce) { .announce-tag, .announce-tag::after { animation: none; } }
 .announce-text { min-width: 0; }
