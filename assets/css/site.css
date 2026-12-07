@@ -2228,7 +2228,12 @@ html[lang="ta"] .dl-live-tag b, html[lang="hi"] .dl-live-tag b { letter-spacing:
 /* ── Announcement strip above the header (Multi-PC billing, links to a Google Form) ── */
 .announce { position: relative; background: #05070d; border-bottom: 1px solid #1c2740; padding: 9px 48px 9px var(--gutter); display: flex; justify-content: center; }
 .announce-link { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px 12px; max-width: 100%; color: #fff; text-decoration: none; font-size: 15px; line-height: 1.4; font-weight: 600; }
-.announce-tag { flex: none; padding: 3px 10px; border-radius: 7px; background: var(--brand); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.03em; }
+.announce-tag { position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 9px; border-radius: 999px; background: linear-gradient(135deg, #ffd45a, #ff9f1c 55%, #ff6b4a); color: #2a1500; font-size: 12px; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; box-shadow: 0 0 12px rgba(255, 159, 28, 0.55); animation: announce-glow 2.4s ease-in-out infinite; }
+.announce-tag::before { content: "\2726"; font-size: 12px; line-height: 1; }
+.announce-tag::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent); transform: skewX(-20deg); animation: announce-shine 3.6s ease-in-out infinite; }
+@keyframes announce-glow { 0%, 100% { box-shadow: 0 0 6px rgba(255, 159, 28, 0.35); } 50% { box-shadow: 0 0 16px rgba(255, 159, 28, 0.8); } }
+@keyframes announce-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .announce-tag, .announce-tag::after { animation: none; } }
 .announce-text { min-width: 0; }
 .announce-cta { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 5px 14px; border-radius: 999px; background: rgba(124, 179, 255, 0.14); color: var(--night-accent); font-size: 14px; font-weight: 700; transition: background .15s; }
 .announce-link:hover .announce-cta { background: rgba(124, 179, 255, 0.28); }
@@ -2240,7 +2245,7 @@ html[lang="ta"] .dl-live-tag b, html[lang="hi"] .dl-live-tag b { letter-spacing:
 @media (max-width: 640px) {
   .announce { padding: 8px 40px 8px 14px; justify-content: flex-start; }
   .announce-link { justify-content: flex-start; font-size: 14px; gap: 6px 10px; }
-  .announce-tag { font-size: 11px; padding: 2px 8px; }
+  .announce-tag { font-size: 11px; padding: 2px 9px 2px 7px; }
   .announce-cta { font-size: 13px; padding: 4px 12px; }
   .announce-x { right: 6px; }
 }
