@@ -170,7 +170,7 @@
       bar.classList.add('hidden');
       try { window.localStorage.setItem(KEY, '1'); } catch (e) {}
     });
-    var pill = bar.querySelector('.announce-pill');
+    var pill = bar.querySelector('.announce-link');
     if (pill) pill.addEventListener('click', function () {
       if (typeof window.gtag === 'function') window.gtag('event', 'multipc_bar_click', { page_path: location.pathname, transport_type: 'beacon' });
     });
