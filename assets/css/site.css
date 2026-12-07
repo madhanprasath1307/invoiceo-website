@@ -2236,12 +2236,9 @@ html[lang="ta"] .dl-live-tag b, html[lang="hi"] .dl-live-tag b { letter-spacing:
 @keyframes announce-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
 @media (prefers-reduced-motion: reduce) { .announce-tag, .announce-tag::after { animation: none; } }
 .announce-text { min-width: 0; }
-.announce-cta { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 5px 14px; border-radius: 999px; background: rgba(124, 179, 255, 0.14); color: var(--night-accent); font-size: 14px; font-weight: 700; transition: background .15s; }
-.announce-link:hover .announce-cta { background: rgba(124, 179, 255, 0.28); }
-.announce-cta svg { width: 15px; height: 15px; transition: transform .15s; }
-.announce-link:hover .announce-cta svg { transform: translateX(3px); }
+.announce-cta { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 5px 14px; border-radius: 999px; background: rgba(124, 179, 255, 0.14); color: var(--night-accent); font-size: 14px; font-weight: 700; }
+.announce-cta svg { width: 15px; height: 15px; }
 .announce-x { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #aab6cc; cursor: pointer; }
-.announce-x:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .announce-x svg { width: 16px; height: 16px; }
 @media (max-width: 640px) {
   .announce { padding: 8px 40px 8px 14px; justify-content: flex-start; }
