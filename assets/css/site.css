@@ -2251,3 +2251,15 @@ html[lang="ta"] .dl-live-tag b, html[lang="hi"] .dl-live-tag b { letter-spacing:
   .announce-cta { font-size: 13px; padding: 4px 12px; }
   .announce-x { right: 6px; }
 }
+/* Phones: the NEW tag sits at the start of the question and the text flows
+   under it (Tamil and Hindi are longer), the button is one full-width row, and
+   the close button lines up with the first line instead of floating in the
+   middle. */
+@media (max-width: 560px) {
+  .announce { padding: 10px 44px 10px 14px; }
+  .announce-link { display: block; width: 100%; line-height: 1.4; }
+  .announce-tag { float: left; margin: 1px 10px 0 0; }
+  .announce-text { display: block; }
+  .announce-cta { clear: both; display: flex; justify-content: center; margin-top: 8px; padding: 8px 12px; font-size: 13px; }
+  .announce-x { top: 8px; transform: none; }
+}
