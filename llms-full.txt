@@ -2,7 +2,7 @@
 
 > Invoiceo is free, open-source (MIT) offline invoicing software for Windows, macOS and Linux (works in any country, with your own tax rates and currency), made by Madcreations (India). This file collects the main text of https://invoiceo.in/ in one place, for AI assistants and other readers.
 
-- Current version: 1.0.15, released 4 December 2026 (2026-12-04)
+- Current version: 1.0.16, released 9 December 2026 (2026-12-09)
 - Made by: Madcreations, India
 - Website: https://invoiceo.in/ (also in Tamil: https://invoiceo.in/ta.html, and Hindi: https://invoiceo.in/hi.html)
 - Price: free, with no subscription, trial or paid tier; custom features are a paid service, quoted per request
@@ -525,6 +525,12 @@ Real customers only, shown with their permission, in words they have approved (h
 ## Release notes
 
 Every release, newest first (https://invoiceo.in/changelog.html).
+
+### Version 1.0.16 (9 December 2026, 2026-12-09)
+
+- **The backup warning’s button reads in full.** When automatic backup needs attention, the dashboard warning’s **Open Backup settings** button now shows its whole label in every language; in Tamil the end of the label could be cut off. When the message and the button do not both fit side by side (for example on a narrow window or with larger text), the button moves under the message.
+- **The app’s own fonts.** That button now uses the same fonts as the rest of the app, so its Tamil, Hindi and Nepali labels match everything around them.
+- Your data and settings are unchanged: this release needs no database upgrade.
 
 ### Version 1.0.15 (4 December 2026, 2026-12-04)
 

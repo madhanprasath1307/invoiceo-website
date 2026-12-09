@@ -1,8 +1,8 @@
 /* The one place for site settings. Leave a value empty ('') and the button or
    block that needs it is hidden (or shows "coming soon") — nothing breaks. */
 window.INVOICEO = {
-  version: '1.0.15',
-  releaseDate: '4 December 2026',
+  version: '1.0.16',
+  releaseDate: '9 December 2026',
 
   // WhatsApp number with country code, digits only, e.g. '919876543210'.
   whatsapp: '919025537550',
@@ -36,8 +36,8 @@ window.INVOICEO = {
   // counts GitHub keeps for the four installers of every release, and shows the card with a LIVE tag.
   // If GitHub cannot be reached it shows the milestone.downloads figure above instead, without the LIVE
   // tag. Empty repo = it always shows that figure. The answer is kept in the visitor's browser for 1 hour.
-  liveDownloads: { repo: 'Maddy-1303/invoiceo' },
+  liveDownloads: { repo: 'madhanprasath1307/invoiceo' },
 
   // Installer sizes shown on the Download page, e.g. '28 MB'. Empty = not shown.
-  sizes: { windows: '18.7 MB', mac: '32.8 MB', linuxDeb: '23.7 MB', linuxAppImage: '28.5 MB' }
+  sizes: { windows: '18.7 MB', mac: '32.9 MB', linuxDeb: '23.7 MB', linuxAppImage: '28.5 MB' }
 };
