@@ -178,7 +178,7 @@ Checked on 31 October 2026 from each company’s own website. "Not listed" means
 
 **Where your data is kept**
 
-- Invoiceo: Only on your computer
+- Invoiceo: Your computer, with backup to your own Google Drive or OneDrive
 - Vyapar: Your device, with cloud backup and sync
 - myBillBook: Cloud
 - Tally: Your computer
@@ -232,7 +232,7 @@ Checked on 31 October 2026 from each company’s own website. "Not listed" means
 - Tally: Not listed
 - Sleek Bill: Not listed
 
-Choose Invoiceo if: You want billing that is free for good, with no invoice cap and no trial that ends; You want your data on your own computer, with no online account and no cloud; You print on A4 or 58/80 mm thermal printers, or need Tamil or Hindi on your bills; You want open-source software, or a small custom feature made for your business at a fair price.
+Choose Invoiceo if: You want billing that is free for good, with no invoice cap and no trial that ends; You want your data on your own computer, with no online account and no cloud server; You print on A4 or 58/80 mm thermal printers, or need Tamil or Hindi on your bills; You want open-source software, or a small custom feature made for your business at a fair price.
 
 Choose another if: You file GST returns from the software, or need e-invoice and e-way bill; You need a phone app, or several shops or computers working on the same data; You want WhatsApp or SMS reminders sent from the software; You need full accounting with ledgers and a balance sheet.
 
@@ -264,7 +264,7 @@ No online account is needed. The app has its own login on your computer, so you 
 
 **Where is my data stored?**
 
-Everything you enter is saved on your own computer, in the app’s data folder. Your customers, products and invoices are not sent to us. Because the data is on your computer, keeping it safe is in your hands: use **Settings → Backup** in the app regularly.
+Everything you enter is saved on your own computer, in the app’s data folder. Your customers, products and invoices are not sent to us. Because the data is on your computer, keeping it safe is in your hands: turn on automatic backup in **Settings → Backup**, ideally into a Google Drive or OneDrive folder. [See how backup works](https://invoiceo.in/backup.html).
 
 **Does Invoiceo collect any data?**
 
@@ -370,7 +370,7 @@ Summary of the privacy policy (https://invoiceo.in/privacy.html):
 
 ### The Invoiceo app
 
-- **Your business data stays on your computer.** The customers, products, invoices, payments, settings and backups you create are stored on the computer where Invoiceo is installed. We do not receive a copy. The FAQ explains [where your data is stored and how to back it up](https://invoiceo.in/faq.html#about-invoiceo).
+- **Your business data stays on your computer.** The customers, products, invoices, payments, settings and backups you create are stored on the computer where Invoiceo is installed. We do not receive a copy. If you choose a folder inside Google Drive or OneDrive for automatic backup, Google or Microsoft uploads those copies to your own account under their own terms; we never receive them. The FAQ explains [where your data is stored](https://invoiceo.in/faq.html#about-invoiceo), and [Backup and data security](https://invoiceo.in/backup.html) shows how to back it up.
 - **Anonymous usage counts.** So that we know how many people use Invoiceo, the app (from [version 1.0.4](https://invoiceo.in/changelog.html#v1.0.4)) sends us a short message when it is first opened, once a day while it is used, and once when the first invoice is created. Each message carries only a random ID made for this purpose (it stays the same on that computer, so one computer is counted once), the app version and the operating system (Windows, macOS or Linux). It never includes your customers, products, invoices, amounts or company details. The messages go to a small server we run on Cloudflare, which does not store IP addresses; Cloudflare’s handling is described in the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/). You can turn this off in the app under **Settings → Software Info**.
 - **Update check.** Once a day, when you are online, the app asks GitHub whether a newer version of Invoiceo exists; that is an ordinary web request, so GitHub sees your IP address. Apart from this and the usage counts, the app goes online only when you click a link that opens your web browser.
 - **No online account.** The app’s usernames and passwords exist only on your computer.

@@ -1649,8 +1649,8 @@
 })();
 
 
-/* How it works page: the glow with floating step chips behind the title, the step bar that follows the reader, and each step
-   block that comes in as it is scrolled to. */
+/* How it works and Backup pages: the glow with floating step chips behind the title, the step bar that follows the reader
+   (the link of the part on screen is marked), and each step block that comes in as it is scrolled to. */
 (function () {
   var strip = document.querySelector('.hd-strip'), head = document.querySelector('.page-head');
   if (!strip || !head) return;
@@ -1668,15 +1668,13 @@
   }
   var blocks = Array.prototype.slice.call(document.querySelectorAll('.hd'));
   var links = Array.prototype.slice.call(strip.querySelectorAll('a'));
-  var section = document.getElementById('details');
+  var targets = links.map(function (a) { return document.getElementById((a.getAttribute('href') || '').slice(1)); });
+  var section = document.getElementById('details') || strip.parentNode;
   if (!reduce && section) section.classList.add('hd-js');
   function tick() {
     var h = window.innerHeight || document.documentElement.clientHeight, idx = -1;
-    blocks.forEach(function (b, i) {
-      var r = b.getBoundingClientRect();
-      if (r.top < h * 0.82) b.classList.add('is-in');
-      if (r.top < h * 0.4) idx = i;
-    });
+    blocks.forEach(function (b) { if (b.getBoundingClientRect().top < h * 0.82) b.classList.add('is-in'); });
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < h * 0.4) idx = i; });
     links.forEach(function (a, i) { a.classList.toggle('is-current', i === idx); });
     var cur = strip.querySelector('a.is-current');           // keep the current step visible when the bar scrolls sideways (phones)
     if (cur && strip.scrollWidth > strip.clientWidth + 2) strip.scrollTo({ left: cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
@@ -1701,34 +1699,55 @@
     try { steps = JSON.parse(b.getAttribute('data-steps')); } catch (e) { return; }
     var items = Array.prototype.slice.call(b.querySelectorAll('.hd-item')), imgs = Array.prototype.slice.call(b.querySelectorAll('.hd-img')),
         spots = Array.prototype.slice.call(b.querySelectorAll('.hd-spot')), pin = b.querySelector('.hd-pin'), cur = -1, timer = 0, hold = 0;
+    /* data-pace="read" (Backup page): each sub-step stays open long enough to read its text, and the block waits
+       while the list is pointed at with a mouse. Every block waits while a keyboard user is inside it. */
+    var pace = b.getAttribute('data-pace') === 'read', over = false, kb = false;
+    var bar = b.querySelector('.window-bar span'), title = bar ? bar.textContent : '';
+    function dur(k) {
+      if (!pace || !items[k]) return STEP;
+      var body = items[k].querySelector('.hd-body');
+      return Math.min(16000, Math.max(STEP, (body ? body.textContent.length : 0) * 40));
+    }
     b.style.setProperty('--hd-ms', STEP + 'ms');
+    if (pace) {
+      var acc = b.querySelector('.hd-acc');
+      if (acc) {
+        acc.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = true; });
+        acc.addEventListener('pointerleave', function () { over = false; });
+      }
+    }
+    b.addEventListener('focusin', function (e) { try { kb = e.target.matches(':focus-visible'); } catch (x) { kb = false; } });
+    b.addEventListener('focusout', function (e) { if (!e.relatedTarget || !b.contains(e.relatedTarget)) kb = false; });
     function show(k) {
       cur = k;
       var s = steps[k];
       imgs.forEach(function (im, i) { im.classList.toggle('is-on', i === s.s); });
+      if (bar) bar.textContent = (imgs[s.s] && imgs[s.s].getAttribute('data-title')) || title;
       spots.forEach(function (sp, i) {
         var bx = s.b[i];
         if (!bx) { sp.classList.remove('on'); return; }
         sp.style.left = (bx[0] / 12.8) + '%'; sp.style.top = (bx[1] / 8) + '%'; sp.style.width = (bx[2] / 12.8) + '%'; sp.style.height = (bx[3] / 8) + '%';
         sp.classList.add('on');
       });
-      pin.textContent = k + 1; pin.style.left = (s.b[0][0] / 12.8) + '%'; pin.style.top = (s.b[0][1] / 8) + '%'; pin.style.opacity = 1;
+      /* (kept at least 20px in from the edge, so a box at the side of the screen keeps a whole pin) */
+      pin.textContent = k + 1; pin.style.left = 'max(20px, ' + (s.b[0][0] / 12.8) + '%)'; pin.style.top = 'max(20px, ' + (s.b[0][1] / 8) + '%)'; pin.style.opacity = 1;
       items.forEach(function (it, i) {
         var on = i === k;
         it.classList.toggle('is-on', on);
         it.classList.remove('run');
         it.querySelector('.hd-btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (on) it.style.setProperty('--hd-ms', dur(i) + 'ms');
         if (on && !reduce && !hold) { void it.offsetWidth; it.classList.add('run'); }
       });
     }
     function visible() {
       var r = b.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
-      return r.top < h * 0.7 && r.bottom > 200 && !document.hidden;
+      return r.top < h * 0.7 && r.bottom > 200 && !document.hidden && !over && !kb;
     }
     function loop() {
       clearTimeout(timer); timer = 0;
       if (reduce || hold || !visible()) return;
-      timer = setTimeout(function () { timer = 0; show((cur + 1) % steps.length); loop(); }, STEP);
+      timer = setTimeout(function () { timer = 0; show((cur + 1) % steps.length); loop(); }, dur(cur));
     }
     items.forEach(function (it, k) {
       it.querySelector('.hd-btn').addEventListener('click', function () {
