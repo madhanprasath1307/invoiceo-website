@@ -2,7 +2,7 @@
 
 > Invoiceo is free, open-source (MIT) offline invoicing software for Windows, macOS and Linux (works in any country, with your own tax rates and currency), made by Madcreations (India). This file collects the main text of https://invoiceo.in/ in one place, for AI assistants and other readers.
 
-- Current version: 1.0.16, released 9 December 2026 (2026-12-09)
+- Current version: 1.0.17, released 12 December 2026 (2026-12-12)
 - Made by: Madcreations, India
 - Website: https://invoiceo.in/ (also in Tamil: https://invoiceo.in/ta.html, and Hindi: https://invoiceo.in/hi.html)
 - Price: free, with no subscription, trial or paid tier; custom features are a paid service, quoted per request
@@ -525,6 +525,14 @@ Real customers only, shown with their permission, in words they have approved (h
 ## Release notes
 
 Every release, newest first (https://invoiceo.in/changelog.html).
+
+### Version 1.0.17 (12 December 2026, 2026-12-12)
+
+- **Import product lists saved from Excel.** Products and Customers import now read files that Excel saves with tabs or semicolons between the columns, not only commas. Numbers typed with commas, Rs, % or a unit, such as **1,290.00**, **Rs 450**, **18%** or **5.00 PCS**, are read as numbers. Blank rows are skipped.
+- **Numbers to check are listed.** When a number looks wrong, for example **31.2.00**, the product is imported and the Import Preview lists it under “please check these numbers”. A price that cannot be read, such as **3/F**, still skips that row, and a cell with no number never wipes a saved value.
+- **Clearer help when the columns are wrong.** If the first row of the file does not have the column names (for example, a title row sits above them), a window shows what the first row has and how to save a CSV from Excel. The Import window gives the same Excel tip.
+- **Products and services counted apart.** A file with both says how many of each will be imported (for example “286 products and 1 service”) and that services are listed on the Services page, not under Products.
+- Your data and settings are unchanged: this release needs no database upgrade.
 
 ### Version 1.0.16 (9 December 2026, 2026-12-09)
 

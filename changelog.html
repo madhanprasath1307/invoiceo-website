@@ -6,18 +6,18 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <title>What’s new: release notes and version history — Invoiceo</title>
-  <meta name="description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.16, with the release dates.">
+  <meta name="description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.17, with the release dates.">
   <link rel="canonical" href="https://invoiceo.in/changelog.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Invoiceo">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="What’s new: release notes and version history — Invoiceo">
-  <meta property="og:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.16, with the release dates.">
+  <meta property="og:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.17, with the release dates.">
   <meta property="og:url" content="https://invoiceo.in/changelog.html">
   <meta property="og:image" content="https://invoiceo.in/assets/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What’s new: release notes and version history — Invoiceo">
-  <meta name="twitter:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.16, with the release dates.">
+  <meta name="twitter:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.17, with the release dates.">
   <meta name="twitter:image" content="https://invoiceo.in/assets/images/og-image.png">
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -34,9 +34,9 @@
   "@id": "https://invoiceo.in/changelog.html#webpage",
   "url": "https://invoiceo.in/changelog.html",
   "name": "What’s new: release notes and version history — Invoiceo",
-  "description": "Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.16, with the release dates.",
+  "description": "Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.17, with the release dates.",
   "inLanguage": "en",
-  "dateModified": "2026-12-09",
+  "dateModified": "2026-12-12",
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://invoiceo.in/#website",
@@ -103,8 +103,19 @@
 
 <section class="page-body">
   <div class="wrap measure">
+    <article class="release" id="v1.0.17">
+      <h2>Version 1.0.17 <span class="badge badge-brand"><span>Latest</span></span></h2>
+      <p class="date"><time datetime="2026-12-12">12 December 2026</time></p>
+      <ul>
+        <li><b>Import product lists saved from Excel.</b> Products and Customers import now read files that Excel saves with tabs or semicolons between the columns, not only commas. Numbers typed with commas, Rs, % or a unit, such as <b>1,290.00</b>, <b>Rs 450</b>, <b>18%</b> or <b>5.00 PCS</b>, are read as numbers. Blank rows are skipped.</li>
+        <li><b>Numbers to check are listed.</b> When a number looks wrong, for example <b>31.2.00</b>, the product is imported and the Import Preview lists it under “please check these numbers”. A price that cannot be read, such as <b>3/F</b>, still skips that row, and a cell with no number never wipes a saved value.</li>
+        <li><b>Clearer help when the columns are wrong.</b> If the first row of the file does not have the column names (for example, a title row sits above them), a window shows what the first row has and how to save a CSV from Excel. The Import window gives the same Excel tip.</li>
+        <li><b>Products and services counted apart.</b> A file with both says how many of each will be imported (for example “286 products and 1 service”) and that services are listed on the Services page, not under Products.</li>
+        <li>Your data and settings are unchanged: this release needs no database upgrade.</li>
+      </ul>
+    </article>
     <article class="release" id="v1.0.16">
-      <h2>Version 1.0.16 <span class="badge badge-brand"><span>Latest</span></span></h2>
+      <h2>Version 1.0.16</h2>
       <p class="date"><time datetime="2026-12-09">9 December 2026</time></p>
       <ul>
         <li><b>The backup warning’s button reads in full.</b> When automatic backup needs attention, the dashboard warning’s <b>Open Backup settings</b> button now shows its whole label in every language; in Tamil the end of the label could be cut off. When the message and the button do not both fit side by side (for example on a narrow window or with larger text), the button moves under the message.</li>
@@ -304,7 +315,7 @@
   </div>
   <div class="foot-mark" aria-hidden="true">Invoiceo</div>
 </footer>
-<script src="assets/js/config.js?v=4351920fea"></script>
+<script src="assets/js/config.js?v=bc9b6c6e8d"></script>
 <script src="assets/js/site.js?v=b36cf31220"></script>
 </body>
 </html>
