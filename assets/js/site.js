@@ -1851,3 +1851,107 @@
     })
     .catch(function () { clearTimeout(timer); show(fallback, false); });
 })();
+
+// ── Video review (home pages): our own poster until the visitor presses play, then YouTube's
+// privacy-enhanced player (youtube-nocookie.com). Nothing is loaded from YouTube before that.
+// The player is driven by YouTube's postMessage interface (enablejsapi=1):
+//   - chapter links jump to their time without reloading the player (no extra Back-button steps);
+//   - playback is paused at data-end (7:46) even when the timeline is dragged past it, so the
+//     creator's closing sales pitch is not played on our page.
+// If the player never answers, a chapter swaps in a fresh player (replaceWith, so no history entry).
+// Without JS the poster and chapters open the video on YouTube. On iPhone/iPad, Safari may ask for a
+// second tap on YouTube's own play button: browsers there do not let an inserted player start with sound.
+// Counted (when analytics is on) as video_play (placement: poster / chapter).
+(function () {
+  'use strict';
+  var box = document.querySelector('[data-vid]');
+  if (!box) return;
+  var id = box.getAttribute('data-vid');
+  var end = parseInt(box.getAttribute('data-end'), 10) || 0;
+  var section = box.closest('section') || document;
+  var chapters = Array.prototype.slice.call(section.querySelectorAll('.vid-ch[data-start]'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var frame = null, ready = false, listenTimer = null;
+  function plain(e) { return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button && e.button !== 0)); }
+  function send(func, args) {
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*');
+  }
+  function makeFrame(start) {
+    var f = document.createElement('iframe');
+    f.title = box.getAttribute('data-title') || 'Video';
+    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+      '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) +
+      (start > 0 ? '&start=' + start : '') + (end > start ? '&end=' + end : '');
+    f.addEventListener('load', function () {
+      // ask the player to report its state (it then sends onReady and infoDelivery with currentTime)
+      var tries = 0;
+      clearInterval(listenTimer);
+      listenTimer = setInterval(function () {
+        if (ready || ++tries > 20 || !f.contentWindow) { clearInterval(listenTimer); return; }
+        f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'invoiceo-video', channel: 'widget' }), '*');
+      }, 250);
+    });
+    return f;
+  }
+  window.addEventListener('message', function (e) {
+    if (!frame || e.source !== frame.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+    var d;
+    try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    if (!d || typeof d !== 'object') return;
+    if (d.event === 'onReady' || d.event === 'infoDelivery' || d.event === 'initialDelivery') ready = true;
+    var info = d.info || {};
+    // past the end (played on, or the timeline dragged there): pause at the end
+    if (end && typeof info.currentTime === 'number' && info.currentTime >= end - 0.3 && info.playerState !== 2) {
+      send('pauseVideo');
+      send('seekTo', [end, true]);
+    }
+  });
+  function mark(start, placement) {
+    chapters.forEach(function (c) {
+      var on = placement === 'chapter' && (parseInt(c.getAttribute('data-start'), 10) || 0) === start;
+      c.classList.toggle('is-active', on);
+      if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+    });
+  }
+  function play(start, placement) {
+    if (!frame) {
+      frame = makeFrame(start);
+      box.textContent = '';
+      box.appendChild(frame);
+      box.classList.add('is-playing');
+    } else if (ready) {
+      send('seekTo', [start, true]);
+      send('playVideo');
+    } else {
+      var f = makeFrame(start);
+      frame.replaceWith(f);
+      frame = f;
+    }
+    mark(start, placement);
+    try { frame.focus({ preventScroll: true }); } catch (e) { frame.focus(); }
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'video_play', { video_id: id, start: start, placement: placement, page_path: location.pathname, transport_type: 'beacon' });
+    }
+  }
+  box.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.vid-poster');
+    if (!a || !plain(e)) return;
+    e.preventDefault();
+    play(0, 'poster');
+  });
+  chapters.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (!plain(e)) return;
+      e.preventDefault();
+      play(parseInt(c.getAttribute('data-start'), 10) || 0, 'chapter');
+      // on a phone the list is below the player: bring the player back into view (below the sticky header)
+      var r = box.getBoundingClientRect();
+      var head = (document.querySelector('.site-header') || {}).offsetHeight || 0;
+      if (r.top < head || r.bottom > (window.innerHeight || 0)) box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+})();
