@@ -2582,3 +2582,128 @@ html[lang="ta"] .bk-cta .cta-band h2, html[lang="hi"] .bk-cta .cta-band h2 { max
 .hv-text b { font-size: 15px; font-weight: 800; color: var(--ink); }
 .hv-text small { font-size: 12.5px; font-weight: 600; color: var(--muted); }
 .hero-video:hover .hv-text b { color: var(--brand-dark); }
+
+/* ══ Invoiceo Pro: the Pro page (pro.html) and the two plan cards (home and download pages) ══ */
+.plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 24px; max-width: 920px; margin-inline: auto; align-items: center; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 30px; border-radius: 24px; background: #fff; border: 1px solid var(--line); color: var(--body); }
+.plan h3 { color: #14234a; font-size: 20px; line-height: 1.3; font-weight: 800; }
+.plan-price { display: flex; align-items: baseline; gap: 10px; color: var(--muted); font-size: 16px; font-weight: 700; }
+.plan-price b { color: #14234a; font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+.plan-foot { margin-top: auto; padding-top: 8px; }
+.plan-foot .small { margin: 12px 0 0; }
+.plan-pro { padding: 38px 34px; border: 2px solid var(--brand); background: linear-gradient(180deg, #eef5ff 0%, #fff 46%); box-shadow: 0 26px 60px rgba(31, 111, 235, 0.20); }
+.plan-pro .plan-price b { font-size: 68px; color: var(--brand-dark); }
+.plan-pro .btn-primary { min-height: 56px; box-shadow: 0 12px 28px rgba(31, 111, 235, 0.30); }
+.plan .checks li, .on-dark .plan .checks li { color: var(--ink); }
+.on-dark .plan .checks li::before { background-color: var(--teal-tint); }
+.on-dark .plan h3 { color: #14234a; }
+@media (max-width: 760px) {
+  .plans { grid-template-columns: 1fr; }
+  .plan-pro { order: -1; padding: 30px 24px; }
+  .plan { padding: 26px 24px; }
+}
+
+.pro-hero { position: relative; overflow: hidden; margin-top: -78px; padding: calc(78px + clamp(40px, 5.4vw, 76px)) 0 clamp(72px, 8vw, 120px); background: linear-gradient(180deg, #f3f8ff 0%, #fff 78%); }
+.pro-hero > .wrap { position: relative; z-index: 1; }
+.pro-copy { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 900px; margin-inline: auto; text-align: center; }
+.pro-copy .display { text-wrap: balance; }
+.pro-copy .lead { max-width: 38em; }
+/* The two choices at the start: the free download and Pro. */
+.pro-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 700px; text-align: left; }
+.pick { display: flex; flex-direction: column; gap: 14px; padding: 24px 24px 20px; border-radius: 22px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(40, 90, 190, 0.13); }
+.pick-pro { border: 2px solid var(--brand); padding: 23px 23px 19px; box-shadow: 0 22px 50px rgba(31, 111, 235, 0.22); }
+.pick .btn { width: 100%; }
+.pick-name { color: #14234a; font-size: 18px; line-height: 1.3; font-weight: 800; }
+.pick-price { display: flex; align-items: baseline; gap: 9px; color: var(--muted); font-size: 15px; font-weight: 700; }
+.pick-price b { color: #14234a; font-size: 42px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+.pick-pro .pick-price b { color: var(--brand-dark); }
+.pick-note { color: var(--muted); font-size: 14px; line-height: 1.4; text-align: center; }
+[data-os-icon] svg { width: 20px; height: 20px; }
+/* Pro runs on Windows, so on a Mac or Linux computer the free download is the one that stands out. */
+html[data-os="mac"] .pick-free, html[data-os="linux"] .pick-free { border: 2px solid var(--brand); padding: 23px 23px 19px; }
+html[data-os="mac"] .pick-pro, html[data-os="linux"] .pick-pro { border: 1px solid var(--line); padding: 24px 24px 20px; box-shadow: 0 18px 44px rgba(40, 90, 190, 0.13); }
+html[data-os="mac"] .pick-free .btn, html[data-os="linux"] .pick-free .btn { background: var(--brand); border-color: var(--brand); color: #fff; }
+html[data-os="mac"] .pick-free .btn:hover, html[data-os="linux"] .pick-free .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+html[data-os="mac"] .pick-pro .btn, html[data-os="linux"] .pick-pro .btn { background: #fff; border-color: var(--line-2); color: var(--ink); }
+html[data-os="mac"] .pick-pro .btn:hover, html[data-os="linux"] .pick-pro .btn:hover { border-color: var(--ink); }
+.pro-copy .checks-inline { justify-content: center; }
+.pro-stage { position: relative; max-width: 1060px; margin: clamp(44px, 5vw, 68px) auto 0; }
+.pro-stage .window { border-radius: 18px; box-shadow: 0 34px 80px rgba(40, 90, 190, 0.20), 0 2px 8px rgba(15, 23, 42, 0.06); }
+.pro-slip { position: absolute; right: -26px; bottom: -44px; width: 292px; padding: 22px 22px 20px; border-radius: 18px; background: #14234a; color: #c9d8f5; box-shadow: 0 28px 60px rgba(12, 28, 74, 0.38); transform: rotate(2deg); font-variant-numeric: tabular-nums; }
+.pro-slip h2 { color: #fff; font-size: 15px; line-height: 1.4; font-weight: 800; }
+.pro-slip dl { margin: 12px 0 0; display: grid; gap: 7px; font-size: 14px; }
+.pro-slip dl div { display: flex; justify-content: space-between; gap: 14px; }
+.pro-slip dd { margin: 0; color: #fff; font-weight: 700; }
+.pro-slip .minus dd { color: #7be0bd; }
+.pro-slip .owe { margin-top: 5px; padding-top: 12px; border-top: 1.5px dashed rgba(201, 216, 245, 0.38); align-items: baseline; }
+.pro-slip .owe dt { color: #fff; font-weight: 700; }
+.pro-slip .owe dd { color: #ffc38a; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
+@media (max-width: 1180px) { .pro-slip { right: 12px; } }
+@media (max-width: 720px) {
+  .pro-picks { grid-template-columns: 1fr; gap: 14px; }
+  .pro-stage .window img { aspect-ratio: 4 / 3.2; object-position: 73% 0; }
+  .pro-hero .bg-aurora { opacity: 0.5; }
+  .pro-slip { position: relative; right: auto; bottom: auto; width: auto; margin: -34px 14px 0; transform: none; }
+}
+
+/* A real screenshot, cut to the part that matters (the box is set per picture; --m* on phones). */
+.crop { position: relative; overflow: hidden; border-radius: 18px; background: #f3f5f9; border: 1px solid var(--line); aspect-ratio: var(--ar); }
+.crop img { position: absolute; max-width: none; height: auto; width: var(--w); left: var(--x); top: var(--y); }
+@media (max-width: 720px) {
+  .crop.has-m { aspect-ratio: var(--mar); }
+  .crop.has-m img { width: var(--mw); left: var(--mx); top: var(--my); }
+}
+
+.pro-row { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.pro-row + .pro-row { margin-top: clamp(72px, 9vw, 128px); }
+.pro-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); }
+.pro-row.flip .pro-text { order: 2; }
+.pro-text { display: flex; flex-direction: column; gap: 18px; }
+.pro-text h2, .pro-head h2 { font-family: var(--serif); font-weight: var(--serif-w); font-size: clamp(29px, 3.3vw, 42px); line-height: 1.12; letter-spacing: -0.015em; color: #14234a; text-wrap: balance; }
+.pro-text p { font-size: 17px; line-height: 1.65; }
+.pro-shot { position: relative; padding-bottom: 88px; }
+.pro-row.flip .pro-shot { padding-bottom: 148px; }
+.pro-shot > .crop:first-child { box-shadow: 0 26px 64px rgba(40, 90, 190, 0.16); }
+.pro-float { position: absolute !important; bottom: 0; right: -14px; width: 46%; border-radius: 16px !important; background: #fff !important; box-shadow: 0 20px 46px rgba(15, 35, 85, 0.24); }
+.pro-row.flip .pro-float { right: auto; left: -14px; }
+@media (max-width: 900px) {
+  .pro-row, .pro-row.flip { grid-template-columns: 1fr; }
+  .pro-row.flip .pro-text { order: 0; }
+  .pro-shot { padding-bottom: 74px; }
+  .pro-row.flip .pro-shot { padding-bottom: 96px; }
+  .pro-float { right: 10px; width: 62%; }
+  .pro-row.flip .pro-float { left: 10px; }
+}
+
+.pro-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(72px, 9vw, 128px); }
+.pro-trio article { display: flex; flex-direction: column; gap: 10px; }
+.pro-trio .crop { margin-bottom: 10px; box-shadow: 0 16px 40px rgba(40, 90, 190, 0.12); }
+.pro-trio h3 { color: #14234a; font-size: 21px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; }
+@media (max-width: 900px) { .pro-trio { grid-template-columns: 1fr; gap: 44px; } }
+
+.pro-head { max-width: 720px; margin: 0 auto clamp(36px, 4vw, 52px); display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.on-dark .pro-head h2 { color: #fff; }
+.pro-price-note { margin-top: 28px; text-align: center; color: var(--night-text); }
+
+.pro-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: s; }
+.pro-steps li { counter-increment: s; display: flex; flex-direction: column; gap: 8px; padding-top: 22px; border-top: 2px solid var(--brand); }
+.pro-steps li::before { content: counter(s); font: var(--serif-w) 44px/1 var(--serif); color: var(--brand); margin-bottom: 6px; }
+.pro-steps h3 { color: #14234a; font-size: 20px; line-height: 1.35; font-weight: 800; }
+.pro-keep { display: flex; gap: 18px; align-items: center; margin-top: 44px; padding: 22px 26px; border-radius: 20px; background: var(--teal-tint); color: #134e4a; }
+.pro-keep b { color: #0b3f3b; }
+.pro-keep .tile { background: #fff; }
+@media (max-width: 760px) { .pro-steps { grid-template-columns: 1fr; gap: 28px; } .pro-keep { align-items: flex-start; padding: 20px; } }
+
+.pro-faq { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.pro-faq .pro-head { margin: 0; text-align: left; }
+@media (max-width: 900px) { .pro-faq { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pro-stage .pro-slip { animation: slipIn 0.7s 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+  @keyframes slipIn { from { opacity: 0; transform: translateY(26px) rotate(5deg); } }
+}
+
+/* The strip's messages lie on top of each other and take turns (site.js), so its height never jumps. */
+.announce-set { display: grid; max-width: 100%; }
+.announce-set > .announce-link { grid-area: 1 / 1; justify-self: center; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s 0.35s; }
+.announce-set > .announce-link.is-on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.35s ease 0.15s, transform 0.35s ease 0.15s, visibility 0s; }
+@media (max-width: 640px) { .announce-set { width: 100%; } .announce-set > .announce-link { justify-self: start; } }

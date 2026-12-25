@@ -158,22 +158,34 @@
     }
   });
 
-  // The strip above the header (Multi-PC and cloud sync): closing it is remembered in this browser;
-  // a click on it is counted (when analytics is on) as multipc_bar_click.
+  // The strip above the header: its messages (Invoiceo Pro, Multi-PC billing) take turns every 6 seconds,
+  // and wait while the pointer or the keyboard is on them. With reduced motion only the first one shows.
+  // Closing it is remembered in this browser; a click is counted (when analytics is on) as pro_bar_click or multipc_bar_click.
   (function () {
     var bar = document.querySelector('[data-announce]');
     if (!bar) return;
-    var KEY = 'invoiceo-announce-multipc';
+    var KEY = 'invoiceo-announce-pro';
     try { if (window.localStorage.getItem(KEY) === '1') bar.classList.add('hidden'); } catch (e) {}
     var x = bar.querySelector('[data-announce-close]');
     if (x) x.addEventListener('click', function () {
       bar.classList.add('hidden');
       try { window.localStorage.setItem(KEY, '1'); } catch (e) {}
     });
-    var pill = bar.querySelector('.announce-link');
-    if (pill) pill.addEventListener('click', function () {
-      if (typeof window.gtag === 'function') window.gtag('event', 'multipc_bar_click', { page_path: location.pathname, transport_type: 'beacon' });
+    var items = Array.prototype.slice.call(bar.querySelectorAll('.announce-link:not(.hidden)'));
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        if (typeof window.gtag === 'function') window.gtag('event', item.getAttribute('data-announce-item') + '_bar_click', { page_path: location.pathname, transport_type: 'beacon' });
+      });
     });
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (items.length < 2 || still) return;
+    var on = 0;
+    window.setInterval(function () {
+      if (document.hidden || bar.classList.contains('hidden') || bar.matches(':hover') || bar.contains(document.activeElement)) return;
+      items[on].classList.remove('is-on');
+      on = (on + 1) % items.length;
+      items[on].classList.add('is-on');
+    }, 6000);
   })();
 
   // WhatsApp
@@ -220,6 +232,7 @@
     return 'other';
   }
   var os = detectOS();
+  document.documentElement.setAttribute('data-os', os);   // site.css: which of the two buttons on the plans page stands out
   var names = { windows: 'Windows', mac: 'macOS', linux: 'Linux' };
   var sizeKey = { windows: 'windows', mac: 'mac', linux: 'linuxDeb' };
   var myCard = document.querySelector('[data-platform="' + os + '"]');
@@ -289,7 +302,8 @@
     }
     var target = myCard && myCard.querySelector('[data-primary-download]');
     if (!names[os] || !target) return;
-    btn.setAttribute('href', target.getAttribute('href'));
+    // On the English home page the button opens the plans page (data-plans-link); elsewhere it is the installer itself.
+    if (!btn.hasAttribute('data-plans-link')) btn.setAttribute('href', target.getAttribute('href'));
     if (label) label.textContent = T.downloadFor(names[os]);
     var logo = myCard.querySelector('.tile svg');
     if (mark && logo) { mark.textContent = ''; mark.appendChild(logo.cloneNode(true)); }
@@ -740,7 +754,7 @@
       track('download_click', { platform: file.platform, file_name: file.file, placement: placement(a), detected_os: os, lead_form: leadUrl ? 'skipped' : 'off' });
       if (file.platform === 'windows' && T.warnAnchor) { e.preventDefault(); windowsHelpFlow(href); return; }
       showHelp(file.platform);
-    } else if (/\/download\.html(?:[?#]|$)|#download$/.test(href)) {
+    } else if (a.hasAttribute('data-plans-link') || /\/download\.html(?:[?#]|$)|#download$/.test(href)) {
       track('download_page_click', {
         placement: placement(a),
         link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
@@ -751,9 +765,10 @@
 })();
 
 /* First-visit poster ("Help us reach 5,000 downloads", with the count so far). English home page only.
-   The number comes from config.js (milestone.downloads) and nothing shows when it is
-   empty, so the page never states a figure that has not been checked. Shown once per
-   browser for each number; ?milestone on the address shows it again for a preview. */
+   The number comes from config.js (milestone.downloads), or from the live counter further down when that
+   is higher (rounded down to a full hundred). Nothing shows when config.js has no number, so the page never
+   states a figure that has not been checked. Shown once per browser for each number in config.js and for
+   each new thousand the live count reaches; ?milestone on the address shows it again for a preview. */
 (function () {
   'use strict';
   var C = window.INVOICEO || {};
@@ -762,9 +777,19 @@
   if (!n || n < 1) return;
   if (document.documentElement.lang !== 'en') return;
   if (!/^\/(index\.html)?$/.test(location.pathname)) return;
-  var key = 'invoiceo_milestone_' + n;
+  var key = 'invoiceo_milestone_' + n, live = false;
+  // The live counter leaves its count in this browser (at most an hour old).
+  function useLive() {
+    var v = null;
+    try { v = JSON.parse(localStorage.getItem('invoiceo_dl_live') || 'null'); } catch (e) {}
+    if (!v || !(v.n >= n) || Date.now() - v.t >= 3600 * 1000) return;
+    var thousand = Math.floor(v.n / 1000) * 1000;
+    if (thousand > n) key = 'invoiceo_milestone_' + thousand;
+    n = Math.floor(v.n / 100) * 100;
+    live = true;
+  }
+  function seen() { try { return !preview && !!localStorage.getItem(key); } catch (e) { return true; } }
   var preview = /[?&]milestone(?:[=&]|$)/.test(location.search);
-  try { if (!preview && localStorage.getItem(key)) return; } catch (e) { return; }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = null, opener = null;
 
@@ -824,12 +849,14 @@
     if (root) return;
     // The download form is already open (someone clicked Download first): no poster on this visit.
     if (document.querySelector('.dlf')) return;
+    useLive();                      // by now the live counter has usually answered
+    if (seen()) return;
     opener = document.activeElement;
     var goal = parseInt(M.goal, 10);
     var goalMode = goal > n;
     var fmt = function (v) { return v.toLocaleString('en-IN'); };
     var pct = goalMode ? Math.max(3, Math.min(100, Math.round(n * 100 / goal))) : 0;
-    var asOf = M.asOf ? 'Counted up to ' + M.asOf + '.' : '';
+    var asOf = live ? 'Counted today.' : M.asOf ? 'Counted up to ' + M.asOf + '.' : '';
     root = document.createElement('div');
     root.className = 'mile';
     var head = goalMode
@@ -849,7 +876,7 @@
       head +
       '<p class="mile-sub">Free billing software for your computer.</p>' +
       '<ul class="mile-checks"><li>No account needed</li><li>No invoice limit</li><li>Works offline</li></ul>' +
-      '<div class="mile-actions"><a class="mile-cta" href="download.html">Download free</a></div>' +
+      '<div class="mile-actions"><a class="mile-cta" href="pro.html">Download free</a></div>' +
       (asOf ? '<p class="mile-note">' + asOf + '</p>' : '') +
       '</div>';
     document.body.appendChild(root);

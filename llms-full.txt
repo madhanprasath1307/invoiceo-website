@@ -5,7 +5,7 @@
 - Current version: 1.0.17, released 12 December 2026 (2026-12-12)
 - Made by: Madcreations, India
 - Website: https://invoiceo.in/ (also in Tamil: https://invoiceo.in/ta.html, and Hindi: https://invoiceo.in/hi.html)
-- Price: free, with no subscription, trial or invoice limit; Invoiceo Pro (suppliers, purchases, purchase returns and expenses, Windows only) is ₹99, paid once, not on sale yet (https://invoiceo.in/pro.html); custom features are a paid service, quoted per request
+- Price: free, with no subscription, trial or invoice limit; Invoiceo Pro (suppliers, purchases, purchase returns and expenses, for Windows 10 and 11) is ₹99, paid once, bought on WhatsApp (https://invoiceo.in/pro.html); custom features are a paid service, quoted per request
 - Licence: MIT License. Built on Invoiso by ANOOP P (MIT License, © 2025 ANOOP P)
 
 ## What Invoiceo is

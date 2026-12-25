@@ -29,8 +29,10 @@ window.INVOICEO = {
   // only when it is true: GitHub > Releases shows the counts, add up the four
   // installers of every version. Empty or 0 = no poster. A new number shows it
   // once more to everyone. Add ?milestone to the home page address to preview it.
+  // When the live counter below has a higher count, the poster shows that one, rounded down to a full
+  // hundred, so it goes from 2,900+ to 3,000+ by itself; each new thousand shows it once more to everyone.
   // goal: the next round number. The poster says "Help us reach {goal}" and shows {downloads} so far.
-  milestone: { downloads: 2700, goal: 5000, asOf: '17 December 2026' },
+  milestone: { downloads: 2900, goal: 5000, asOf: '25 December 2026' },
 
   // The live download counter on the home page (the card under the buttons). It adds up the download
   // counts GitHub keeps for the four installers of every release, and shows the card with a LIVE tag.
