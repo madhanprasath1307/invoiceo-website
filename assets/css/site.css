@@ -2228,19 +2228,13 @@ html[lang="ta"] .dl-live-tag b, html[lang="hi"] .dl-live-tag b { letter-spacing:
 @media (prefers-reduced-motion: reduce) { .dl-split-bar i { transition: none; } }
 
 /* ── Announcement strip above the header (Multi-PC billing, links to a Google Form) ── */
-.announce { position: relative; background: #05070d; border-bottom: 1px solid #1c2740; padding: 9px 48px 9px var(--gutter); display: flex; justify-content: center; }
+.announce { position: relative; background: #0f172a; border-bottom: 1px solid #1c2740; padding: 9px 48px 9px var(--gutter); display: flex; justify-content: center; }
 .announce-link { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px 12px; max-width: 100%; color: #fff; text-decoration: none; font-size: 15px; line-height: 1.4; font-weight: 600; }
 .announce-link, .announce-link:hover, .announce-link:focus, .announce-link:visited { color: #fff; text-decoration: none; }
-.announce-tag { position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 9px; border-radius: 999px; background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #ffd93b, #2ee59d, #22b8ff, #7c5cff, #e14bff, #ff3b5c); background-size: 300% 100%; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); font-size: 12px; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; box-shadow: 0 0 12px rgba(124, 92, 255, 0.55); animation: announce-rainbow 4s linear infinite, announce-glow 2.4s ease-in-out infinite; }
-.announce-tag::before { content: "\2726"; font-size: 12px; line-height: 1; }
-.announce-tag::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.7), transparent); transform: skewX(-20deg); animation: announce-shine 3.6s ease-in-out infinite; }
-@keyframes announce-rainbow { to { background-position: -300% 0; } }
-@keyframes announce-glow { 0%, 100% { box-shadow: 0 0 6px rgba(124, 92, 255, 0.35); } 50% { box-shadow: 0 0 16px rgba(34, 184, 255, 0.75); } }
-@keyframes announce-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
-@media (prefers-reduced-motion: reduce) { .announce-tag, .announce-tag::after { animation: none; } }
+.announce-tag { flex: none; display: inline-flex; align-items: center; padding: 2px 7px; border: 1px solid #38bdf8; border-radius: 6px; background: rgba(56, 189, 248, 0.10); color: #7dd3fc; font-size: 12.5px; line-height: 1.4; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
 .announce-text { min-width: 0; }
-.announce-cta { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 5px 14px; border-radius: 999px; background: rgba(124, 179, 255, 0.14); color: var(--night-accent); font-size: 14px; font-weight: 700; transition: background .15s; }
-.announce-link:hover .announce-cta { background: rgba(124, 179, 255, 0.28); color: var(--night-accent); }
+.announce-cta { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 3px 12px; border-radius: 999px; background: #38bdf8; color: #06223f; font-size: 14px; font-weight: 700; transition: background .15s; }
+.announce-link:hover .announce-cta { background: #7dd3fc; color: #06223f; }
 .announce-cta svg { width: 15px; height: 15px; transition: transform .15s; }
 .announce-link:hover .announce-cta svg { transform: translateX(3px); }
 .announce-x { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #aab6cc; cursor: pointer; }
@@ -2249,7 +2243,7 @@ html[lang="ta"] .dl-live-tag b, html[lang="hi"] .dl-live-tag b { letter-spacing:
 @media (max-width: 640px) {
   .announce { padding: 8px 40px 8px 14px; justify-content: flex-start; }
   .announce-link { justify-content: flex-start; font-size: 14px; gap: 6px 10px; }
-  .announce-tag { font-size: 11px; padding: 2px 9px 2px 7px; }
+  .announce-tag { font-size: 11px; padding: 2px 6px; }
   .announce-cta { font-size: 13px; padding: 4px 12px; }
   .announce-x { right: 6px; }
 }
@@ -2262,7 +2256,7 @@ html[lang="ta"] .dl-live-tag b, html[lang="hi"] .dl-live-tag b { letter-spacing:
   .announce-link { display: block; width: 100%; line-height: 1.4; }
   .announce-tag { float: left; margin: 1px 10px 0 0; }
   .announce-text { display: block; }
-  .announce-cta { clear: both; display: flex; justify-content: center; margin-top: 8px; padding: 8px 12px; font-size: 13px; }
+  .announce-cta { clear: both; display: flex; width: fit-content; margin-top: 8px; padding: 6px 14px; font-size: 13px; }
   .announce-x { top: 8px; transform: none; }
 }
 
@@ -2603,29 +2597,67 @@ html[lang="ta"] .bk-cta .cta-band h2, html[lang="hi"] .bk-cta .cta-band h2 { max
   .plan { padding: 26px 24px; }
 }
 
-.pro-hero { position: relative; overflow: hidden; margin-top: -78px; padding: calc(78px + clamp(40px, 5.4vw, 76px)) 0 clamp(72px, 8vw, 120px); background: linear-gradient(180deg, #f3f8ff 0%, #fff 78%); }
+.pro-hero { position: relative; overflow: hidden; margin-top: -78px; padding: calc(78px + clamp(30px, 3.4vw, 50px)) 0 clamp(72px, 8vw, 120px); background: linear-gradient(180deg, #f3f8ff 0%, #fff 78%); }
 .pro-hero > .wrap { position: relative; z-index: 1; }
-.pro-copy { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 900px; margin-inline: auto; text-align: center; }
-.pro-copy .display { text-wrap: balance; }
+.pro-copy { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 900px; margin-inline: auto; text-align: center; }
+.pro-copy .display { font-size: clamp(37px, 4.7vw, 64px); line-height: 1.02; text-wrap: balance; }
 .pro-copy .lead { max-width: 38em; }
 /* The two choices at the start: the free download and Pro. */
-.pro-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 700px; text-align: left; }
+.pro-picks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.26fr); align-items: center; gap: 30px; width: 100%; max-width: 850px; margin-top: 26px; text-align: left; }
 .pick { display: flex; flex-direction: column; gap: 14px; padding: 24px 24px 20px; border-radius: 22px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(40, 90, 190, 0.13); }
-.pick-pro { border: 2px solid var(--brand); padding: 23px 23px 19px; box-shadow: 0 22px 50px rgba(31, 111, 235, 0.22); }
 .pick .btn { width: 100%; }
-.pick-name { color: #14234a; font-size: 18px; line-height: 1.3; font-weight: 800; }
+.pick-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #14234a; font-size: 18px; line-height: 1.3; font-weight: 800; }
 .pick-price { display: flex; align-items: baseline; gap: 9px; color: var(--muted); font-size: 15px; font-weight: 700; }
 .pick-price b { color: #14234a; font-size: 42px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
-.pick-pro .pick-price b { color: var(--brand-dark); }
+.pick-badge { padding: 4px 9px; border-radius: 99px; background: var(--muted-bg); color: var(--body); font-size: 13px; line-height: 1.25; font-weight: 600; white-space: nowrap; }
 .pick-note { color: var(--muted); font-size: 14px; line-height: 1.4; text-align: center; }
+.pick .checks { gap: 7px; }
+.pick .checks li { color: var(--ink); font-size: 15px; line-height: 1.45; font-weight: 500; }
+.pick .checks li::before { background-color: transparent; }
 [data-os-icon] svg { width: 20px; height: 20px; }
 /* Pro runs on Windows, so on a Mac or Linux computer the free download is the one that stands out. */
-html[data-os="mac"] .pick-free, html[data-os="linux"] .pick-free { border: 2px solid var(--brand); padding: 23px 23px 19px; }
-html[data-os="mac"] .pick-pro, html[data-os="linux"] .pick-pro { border: 1px solid var(--line); padding: 24px 24px 20px; box-shadow: 0 18px 44px rgba(40, 90, 190, 0.13); }
 html[data-os="mac"] .pick-free .btn, html[data-os="linux"] .pick-free .btn { background: var(--brand); border-color: var(--brand); color: #fff; }
 html[data-os="mac"] .pick-free .btn:hover, html[data-os="linux"] .pick-free .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
-html[data-os="mac"] .pick-pro .btn, html[data-os="linux"] .pick-pro .btn { background: #fff; border-color: var(--line-2); color: var(--ink); }
-html[data-os="mac"] .pick-pro .btn:hover, html[data-os="linux"] .pick-pro .btn:hover { border-color: var(--ink); }
+.btn-inverse.btn-wa svg { color: #25d366; }
+/* Either card can be chosen: click it, or use the arrow keys on the round mark. Pro is chosen at the start. */
+.pick { position: relative; cursor: pointer; transition: box-shadow 0.25s ease, transform 0.25s ease; }
+.pick-radio { appearance: none; -webkit-appearance: none; position: absolute; right: -15px; top: -15px; width: 38px; height: 38px; margin: 0; border-radius: 50%; background: #fff; border: 2px solid #b9c4da; box-shadow: 0 4px 12px rgba(40, 60, 140, 0.18); cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.pick-radio:checked { border: 4px solid #fff; background: #6d5cf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 17px no-repeat; }
+.pick-radio:focus-visible { outline: 3px solid #ffb938; outline-offset: 2px; }
+.pick:not(:has(.pick-radio:checked)):hover .pick-radio { border-color: #6d5cf0; }
+.pro-picks .pick:has(.pick-radio:checked) { box-shadow: 0 0 0 4px #fff, 0 0 0 7px #6d5cf0, 0 34px 80px rgba(52, 70, 200, 0.42); }
+.pro-picks .pick-free:has(.pick-radio:checked) { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .pick, .pick-radio { transition: none; } }
+/* Pro: the larger card, in the site's own purple, blue and teal. */
+.pick-pro {
+  position: relative; gap: 16px; padding: 40px 32px 28px; border: 0; border-radius: 26px; color: #fff;
+  background:
+    radial-gradient(70% 50% at 100% 0%, rgba(103, 232, 249, 0.38), transparent 70%),
+    radial-gradient(75% 50% at 0% 0%, rgba(192, 132, 252, 0.50), transparent 72%),
+    linear-gradient(155deg, #5a3fd0 0%, #2453dc 46%, #0b6f8f 100%);
+  box-shadow: 0 26px 60px rgba(52, 70, 200, 0.34);
+}
+.pick-ribbon { position: absolute; left: 50%; top: -19px; transform: translateX(-50%); padding: 9px 20px; border-radius: 99px; background: linear-gradient(100deg, #ffd873, #ffb938); color: #4a2c00; font-size: 13.5px; line-height: 1.2; font-weight: 800; white-space: nowrap; box-shadow: 0 8px 20px rgba(180, 110, 0, 0.32); }
+.pick-ribbon i { font-style: normal; opacity: 0.6; }
+.pick-pro .pick-name { color: #fff; font-size: 23px; }
+.pick-pro .pick-badge { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.pick-pro .pick-price { color: #e3ebff; font-size: 17px; }
+.pick-pro .pick-price b { color: #fff; font-size: 68px; }
+.pick-price.has-offer { flex-wrap: wrap; gap: 6px 12px; }
+.pick-price s { color: #ffc2ca; font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; text-decoration-thickness: 3px; text-decoration-color: #ff7285; }
+.pick-price small { flex-basis: 100%; color: #ffd873; font-size: 14px; line-height: 1.4; font-weight: 700; }
+.pick-pro .btn, .pick-pro .btn:hover { min-height: 60px; background: linear-gradient(180deg, #17934b, #0f7a3b); border-color: rgba(255, 255, 255, 0.55); color: #fff; font-size: 18px; box-shadow: 0 14px 30px rgba(4, 40, 70, 0.34); }
+.pick-pro .btn:hover { background: linear-gradient(180deg, #138244, #0c6932); }
+.pick-pro .btn svg { width: 24px; height: 24px; }
+.pick-pro .pick-note { color: #dbe6ff; }
+.pick-plus { color: #ffd873; font-size: 16px; line-height: 1.4; font-weight: 800; }
+.pick-pro .checks { gap: 9px; margin-top: -6px; }
+.pick-pro .checks li { color: #fff; font-size: 16px; font-weight: 600; }
+.pick-pro .checks li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD873' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); background-size: 15px; }
+.pick-keep { margin-top: 2px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 14.5px; line-height: 1.4; font-weight: 700; text-align: center; }
+@media (max-width: 480px) { .pick-pro { padding: 36px 22px 22px; } .pick-pro .pick-name { font-size: 20px; } .pick-pro .pick-price b { font-size: 60px; } .pick-price s { font-size: 25px; } .pick-pro .pick-price.has-offer { gap: 6px 9px; font-size: 16px; } .pick-radio { right: -8px; } }
+/* On this page the menu is the white floating box from the start. */
+body:has(.pro-hero) .site-header { --p: 1 !important; }
 .pro-copy .checks-inline { justify-content: center; }
 .pro-stage { position: relative; max-width: 1060px; margin: clamp(44px, 5vw, 68px) auto 0; }
 .pro-stage .window { border-radius: 18px; box-shadow: 0 34px 80px rgba(40, 90, 190, 0.20), 0 2px 8px rgba(15, 23, 42, 0.06); }
@@ -2640,7 +2672,7 @@ html[data-os="mac"] .pick-pro .btn:hover, html[data-os="linux"] .pick-pro .btn:h
 .pro-slip .owe dd { color: #ffc38a; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
 @media (max-width: 1180px) { .pro-slip { right: 12px; } }
 @media (max-width: 720px) {
-  .pro-picks { grid-template-columns: 1fr; gap: 14px; }
+  .pro-picks { grid-template-columns: 1fr; gap: 40px; margin-top: 0; }
   .pro-stage .window img { aspect-ratio: 4 / 3.2; object-position: 73% 0; }
   .pro-hero .bg-aurora { opacity: 0.5; }
   .pro-slip { position: relative; right: auto; bottom: auto; width: auto; margin: -34px 14px 0; transform: none; }
@@ -2707,3 +2739,62 @@ html[data-os="mac"] .pick-pro .btn:hover, html[data-os="linux"] .pick-pro .btn:h
 .announce-set > .announce-link { grid-area: 1 / 1; justify-self: center; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s 0.35s; }
 .announce-set > .announce-link.is-on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.35s ease 0.15s, transform 0.35s ease 0.15s, visibility 0s; }
 @media (max-width: 640px) { .announce-set { width: 100%; } .announce-set > .announce-link { justify-self: start; } }
+
+/* Plans page, download section: the free download and Pro in the same card. */
+#plans { scroll-margin-top: 150px; }
+.dl-pro { display: flex; flex-direction: column; gap: 10px; }
+.dl-or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; line-height: 1.2; font-weight: 700; }
+.dl-or::before, .dl-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.dl-pro .dl-pro-btn, .dl-pro .dl-pro-btn:hover { border-color: transparent; color: #fff; font-weight: 800; background: linear-gradient(100deg, #5a3fd0 0%, #2453dc 55%, #0b6f8f 100%); box-shadow: 0 14px 30px rgba(70, 70, 210, 0.32); }
+.dl-pro .dl-pro-btn:hover { background: linear-gradient(100deg, #4c33b8 0%, #1d46c0 55%, #095c77 100%); }
+.dl-pro .dl-pro-see { border-color: #c9c2f5; color: #4a35c4; background: #f5f3ff; }
+.dl-pro .dl-pro-see:hover { border-color: #6d5cf0; background: #ece8ff; }
+.dl-pro-text { color: var(--body); font-size: 14px; line-height: 1.5; text-align: center; }
+
+/* Plans page: movement on the two plan cards. Without it (reduced motion, or no script) everything simply stands
+   in place: nothing here is needed to see or use the cards. Only translate, scale, rotate and opacity move. */
+.pick-pro { isolation: isolate; }
+.pick-glow { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.pick-glow i { position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%; }
+.pick-glow i:nth-child(1) { left: -26%; top: -20%; background: radial-gradient(closest-side, rgba(190, 110, 250, 0.42), transparent); }
+.pick-glow i:nth-child(2) { right: -30%; bottom: -14%; background: radial-gradient(closest-side, rgba(13, 148, 136, 0.50), transparent); }
+.pick-ring { position: absolute; inset: -7px; padding: 3px; border-radius: 33px; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pick-ring::before { content: ""; position: absolute; left: 50%; top: 50%; width: 180%; aspect-ratio: 1; margin: -90% 0 0 -90%; background: conic-gradient(#6d5cf0 0 18%, #22d3ee 28%, #6d5cf0 40% 66%, #ffc24a 76%, #6d5cf0 88%); }
+.pick-pro:has(.pick-radio:checked) .pick-ring { opacity: 1; }
+.pick-ribbon { overflow: hidden; isolation: isolate; }
+.pick-pro .btn { position: relative; overflow: hidden; isolation: isolate; }
+@media (prefers-reduced-motion: no-preference) {
+  .pick { transition: box-shadow 0.25s ease, transform 0.25s ease, translate 0.25s ease; }
+  .pick-free { animation: pickRise 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) 0.05s backwards; }
+  .pick-pro { animation: pickRise 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) 0.18s backwards; }
+  .pick-pro .pick-ribbon { animation: pickDrop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 0.75s backwards; }
+  .pick-pro .pick-price b { display: inline-block; transform-origin: 0 70%; animation: pickPop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.55s backwards; }
+  .pick-pro .checks li { animation: pickLine 0.45s ease-out backwards; animation-delay: calc(0.6s + var(--n, 0) * 0.08s); }
+  .pick-pro .checks li:nth-child(2) { --n: 1; } .pick-pro .checks li:nth-child(3) { --n: 2; } .pick-pro .checks li:nth-child(4) { --n: 3; }
+  .pick-pro .checks li:nth-child(5) { --n: 4; } .pick-pro .checks li:nth-child(6) { --n: 5; } .pick-pro .checks li:nth-child(7) { --n: 6; }
+  .pick-radio:checked { animation: pickPop 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) backwards; }
+  .pro-picks:not(.is-touched) .pick-pro .pick-radio { animation-delay: 0.95s; }
+  .pick-glow i:nth-child(1) { animation: pickDriftA 9s ease-in-out infinite alternate; }
+  .pick-glow i:nth-child(2) { animation: pickDriftB 11s ease-in-out infinite alternate; }
+  .pick-ring::before { animation: pickTurn 7s linear infinite; }
+  .pick-ribbon::after, .pick-pro .btn::after { content: ""; position: absolute; z-index: -1; top: -20%; bottom: -20%; left: 0; width: 34%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); translate: -120% 0; pointer-events: none; animation: pickShine 5s ease-in-out 1.6s infinite; }
+  .pick-pro .btn::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent); animation-delay: 2.1s; }
+  /* A card further down the page (on phones) waits, still, until it is scrolled to. The card itself never hides:
+     only the price and the list inside it move, and they stay readable all the time. */
+  .pick.is-waiting, .pick.is-waiting *, .pick.is-waiting *::before, .pick.is-waiting *::after { animation: none !important; }
+  .pick.is-late, .pick.is-late .pick-ribbon { animation: none; }
+  .pro-picks:not(.is-touched) .pick.is-late .pick-radio { animation: none; }
+  .pick.is-late .pick-price b { animation-name: pickPopSoft; animation-delay: 0.1s; }
+  .pick.is-late .checks li { animation-name: pickLineSoft; animation-delay: calc(0.1s + var(--n, 0) * 0.08s); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) { .pick:hover { translate: 0 -5px; } }
+@keyframes pickRise { from { opacity: 0; translate: 0 38px; scale: 0.96; } }
+@keyframes pickDrop { from { opacity: 0; translate: 0 -16px; scale: 0.85; } }
+@keyframes pickPop { from { opacity: 0; scale: 0.5; } }
+@keyframes pickPopSoft { from { scale: 0.8; } }
+@keyframes pickLineSoft { from { translate: 14px 0; } }
+@keyframes pickLine { from { opacity: 0; translate: -12px 0; } }
+@keyframes pickDriftA { to { translate: 62% 34%; scale: 1.15; } }
+@keyframes pickDriftB { to { translate: -52% -58%; scale: 1.1; } }
+@keyframes pickTurn { to { rotate: 360deg; } }
+@keyframes pickShine { 0% { translate: -120% 0; } 26%, 100% { translate: 320% 0; } }

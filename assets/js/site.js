@@ -231,7 +231,12 @@
     if (platform.indexOf('linux') > -1 || ua.indexOf('linux') > -1) return 'linux';
     return 'other';
   }
-  var os = detectOS();
+  var detected = detectOS();
+  // The plans page (pro.html?os=windows|mac|linux|appimage) offers the installer picked on the home page,
+  // which may be for another computer. On a phone it still offers to send the link.
+  var picked = (/[?&]os=(windows|mac|linux|appimage)(?:&|$)/.exec(location.search) || [])[1] || '';
+  if (detected === 'mobile') picked = '';
+  var os = picked === 'appimage' ? 'linux' : (picked || detected);
   document.documentElement.setAttribute('data-os', os);   // site.css: which of the two buttons on the plans page stands out
   var names = { windows: 'Windows', mac: 'macOS', linux: 'Linux' };
   var sizeKey = { windows: 'windows', mac: 'mac', linux: 'linuxDeb' };
@@ -302,9 +307,11 @@
     }
     var target = myCard && myCard.querySelector('[data-primary-download]');
     if (!names[os] || !target) return;
+    var image = picked === 'appimage' && myCard.querySelector('a[href$=".AppImage"]');
+    if (image) target = image;
     // On the English home page the button opens the plans page (data-plans-link); elsewhere it is the installer itself.
     if (!btn.hasAttribute('data-plans-link')) btn.setAttribute('href', target.getAttribute('href'));
-    if (label) label.textContent = T.downloadFor(names[os]);
+    if (label) label.textContent = image ? image.textContent.trim() : T.downloadFor(names[os]);
     var logo = myCard.querySelector('.tile svg');
     if (mark && logo) { mark.textContent = ''; mark.appendChild(logo.cloneNode(true)); }
   });
@@ -598,7 +605,7 @@
   var L = T.lead;
   var gate = null, gateFor = null, gateOpener = null, gateBusy = false, gateTried = false;
   function startDownload(href, file, where, form) {
-    track('download_click', { platform: file.platform, file_name: file.file, placement: where, detected_os: os, lead_form: form });
+    track('download_click', { platform: file.platform, file_name: file.file, placement: where, detected_os: detected, lead_form: form });
     if (file.platform === 'windows' && T.warnAnchor) { windowsHelpFlow(href); return; }
     showHelp(file.platform);
     window.location.href = href;
@@ -751,14 +758,14 @@
         gateOpen(a, file);
         return;
       }
-      track('download_click', { platform: file.platform, file_name: file.file, placement: placement(a), detected_os: os, lead_form: leadUrl ? 'skipped' : 'off' });
+      track('download_click', { platform: file.platform, file_name: file.file, placement: placement(a), detected_os: detected, lead_form: leadUrl ? 'skipped' : 'off' });
       if (file.platform === 'windows' && T.warnAnchor) { e.preventDefault(); windowsHelpFlow(href); return; }
       showHelp(file.platform);
     } else if (a.hasAttribute('data-plans-link') || /\/download\.html(?:[?#]|$)|#download$/.test(href)) {
       track('download_page_click', {
         placement: placement(a),
         link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
-        detected_os: os
+        detected_os: detected
       });
     }
   });
@@ -1979,6 +1986,34 @@
       var r = box.getBoundingClientRect();
       var head = (document.querySelector('.site-header') || {}).offsetHeight || 0;
       if (r.top < head || r.bottom > (window.innerHeight || 0)) box.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+})();
+
+/* Plans page: a click anywhere on a plan card chooses it (the round mark is a real radio button, so the
+   keyboard works without this). Links and buttons inside a card do their own job as well. */
+(function () {
+  document.querySelectorAll('[data-pick]').forEach(function (card) {
+    var radio = card.querySelector('.pick-radio');
+    if (!radio) return;
+    var touched = function () { card.parentNode.classList.add('is-touched'); };   // site.css: the tick answers at once after the first choice
+    radio.addEventListener('change', touched);
+    card.addEventListener('click', function () { touched(); radio.checked = true; });
+    // A card below the screen plays its entrance when it is scrolled to.
+    if ('IntersectionObserver' in window && card.getBoundingClientRect().top > window.innerHeight) {
+      card.classList.add('is-waiting', 'is-late');
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        seen.disconnect();
+        card.classList.remove('is-waiting');
+      }, { threshold: 0.2 });
+      seen.observe(card);
+    }
+  });
+  document.querySelectorAll('[data-pick-pro]').forEach(function (link) {   // "See Pro" further down the page
+    link.addEventListener('click', function () {
+      var pro = document.querySelector('.pick-radio[value="pro"]');
+      if (pro) pro.checked = true;
     });
   });
 })();
