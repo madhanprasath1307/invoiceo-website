@@ -16,6 +16,8 @@
 - [How it works](https://invoiceo.in/how-it-works.html): the five steps from setup to payment, with each step explained
 - [Backup and data security](https://invoiceo.in/backup.html): automatic backup into the user's own Google Drive or OneDrive folder, restoring on a new computer, the app's safety checks and how data is protected (also in [Tamil](https://invoiceo.in/backup-ta.html) and [Hindi](https://invoiceo.in/backup-hi.html))
 - [Compare](https://invoiceo.in/compare.html): Invoiceo next to Vyapar, myBillBook, Tally and Sleek Bill, checked 31 October 2026
+- [Invoiceo Pro](https://invoiceo.in/pro.html): the paid edition for Windows, ₹99 once, with suppliers, purchases, purchase returns and expenses
+- [Refunds](https://invoiceo.in/refund.html): when a payment for Invoiceo Pro is refunded
 - [Customization](https://invoiceo.in/customization.html): paid custom features, quoted per request
 - [Reviews](https://invoiceo.in/reviews.html): what customers say, and recent custom work
 - [FAQ](https://invoiceo.in/faq.html): price, open source, offline use, data storage, GST, printers, languages
@@ -27,8 +29,8 @@
 
 ## Key facts
 
-- Price: free, no subscription, no invoice limit; paid customization on request
-- Not built in: GSTR-1/3B files, e-invoice, e-way bill, WhatsApp/email sending, phone app, supplier and purchase section, live sync between computers
+- Price: free, no subscription, no invoice limit; Invoiceo Pro ₹99 paid once (not on sale yet); paid customization on request
+- Not built in to the free app: GSTR-1/3B files, e-invoice, e-way bill, WhatsApp/email sending, phone app, supplier and purchase section, live sync between computers
 - Open source: MIT License
 - Platforms: Windows 10/11 (64-bit), macOS 12 or later, Linux (.deb and AppImage)
 - Works offline; no online account needed

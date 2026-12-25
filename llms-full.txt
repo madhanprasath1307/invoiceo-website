@@ -5,7 +5,7 @@
 - Current version: 1.0.17, released 12 December 2026 (2026-12-12)
 - Made by: Madcreations, India
 - Website: https://invoiceo.in/ (also in Tamil: https://invoiceo.in/ta.html, and Hindi: https://invoiceo.in/hi.html)
-- Price: free, with no subscription, trial or paid tier; custom features are a paid service, quoted per request
+- Price: free, with no subscription, trial or invoice limit; Invoiceo Pro (suppliers, purchases, purchase returns and expenses, Windows only) is ₹99, paid once, not on sale yet (https://invoiceo.in/pro.html); custom features are a paid service, quoted per request
 - Licence: MIT License. Built on Invoiso by ANOOP P (MIT License, © 2025 ANOOP P)
 
 ## What Invoiceo is
@@ -14,7 +14,7 @@ Free billing software that works offline. Create invoices, quotations and receip
 
 ## Why Invoiceo
 
-- **Free forever**: No subscription, no trial, no paid tier. Every feature is included, for as long as you use it. [How can it be free?](https://invoiceo.in/faq.html#about-invoiceo)
+- **Free forever**: No subscription, no trial and no invoice limit, for as long as you use it. Need suppliers and purchases? [Invoiceo Pro](https://invoiceo.in/pro.html) is ₹99, paid once. [How can it be free?](https://invoiceo.in/faq.html#about-invoiceo)
 - **Works offline**: Bill, print and run reports with no internet connection. Internet down? Keep billing.
 - **Your data stays with you**: Customers, products and invoices are saved on your computer, not on someone else’s server. [Read the privacy policy.](https://invoiceo.in/privacy.html)
 - **Open source**: The source code is public under the MIT License. Anyone can check what the app does. [See the licence.](https://invoiceo.in/licenses.html)
@@ -107,7 +107,7 @@ App languages: English, Tamil, Hindi, Nepali, French, Spanish, Chinese and Tibet
 
 ## Download and install
 
-Download page: https://invoiceo.in/download.html. Every installer is free, with no account, no licence key and no subscription. SHA-256 checksums are linked on the download page.
+Download page: https://invoiceo.in/download.html. Every installer listed here is free, with no account, no licence key and no subscription. SHA-256 checksums are linked on the download page.
 
 ### Windows
 
@@ -154,7 +154,7 @@ Checked on 31 October 2026 from each company’s own website. "Not listed" means
 
 **The free plan**
 
-- Invoiceo: Free forever. Every feature included, no limit on invoices, customers or computers
+- Invoiceo: Free forever, with no limit on invoices, customers or computers. Suppliers and purchases are in Invoiceo Pro (₹99, paid once)
 - Vyapar: Basic features free on mobile; desktop is a free trial
 - myBillBook: Free sign-up; plan prices are on a separate page
 - Tally: 7-day free trial, then paid plans
@@ -236,7 +236,7 @@ Choose Invoiceo if: You want billing that is free for good, with no invoice cap 
 
 Choose another if: You file GST returns from the software, or need e-invoice and e-way bill; You need a phone app, or several shops or computers working on the same data; You want WhatsApp or SMS reminders sent from the software; You need full accounting with ledgers and a balance sheet.
 
-Not built in to Invoiceo: GSTR-1 and GSTR-3B files, e-invoice and e-way bill; Sending an invoice on WhatsApp or email from inside the app; A phone app (it runs on Windows, macOS and Linux computers); A supplier and purchase section (the app records sales); Live sharing of data between computers, or a cloud version; Ledgers, balance sheet and full accounting.
+Not built in to Invoiceo: GSTR-1 and GSTR-3B files, e-invoice and e-way bill; Sending an invoice on WhatsApp or email from inside the app; A phone app (it runs on Windows, macOS and Linux computers); A supplier and purchase section in the free app (<a href="pro.html">Invoiceo Pro</a> has one); Live sharing of data between computers, or a cloud version; Ledgers, balance sheet and full accounting.
 
 ## Frequently asked questions
 
@@ -252,7 +252,7 @@ Yes. Invoiceo is released under the MIT License, so anyone can read, use and cha
 
 **How can it be free?**
 
-There is no paid version. Development is supported by optional [paid customization](https://invoiceo.in/customization.html) for businesses that need something special, and by [donations](https://buymeacoffee.com/madcreations).
+The free app stays free. [Invoiceo Pro](https://invoiceo.in/pro.html) (₹99, paid once) adds suppliers and purchases. Development is also supported by optional [paid customization](https://invoiceo.in/customization.html) for businesses that need something special, and by [donations](https://buymeacoffee.com/madcreations).
 
 **Do I need an internet connection?**
 
@@ -330,7 +330,7 @@ Make a backup of each company on the old computer, copy the backup file to the n
 
 **Is there any limit on invoices?**
 
-No. There is no limit on invoices, customers, products or computers, and no trial period. Every feature is included.
+No. There is no limit on invoices, customers, products or computers, and no trial period.
 
 **Does Invoiceo file GST returns, or make e-invoices and e-way bills?**
 
@@ -342,7 +342,7 @@ Not directly. Save the invoice as a PDF (or print it) and attach it in WhatsApp 
 
 **Can I record purchases and supplier bills?**
 
-The free app records sales and keeps a purchase price and stock count for each product. A separate supplier and purchase section is not part of the free app; it can be built as [paid customization](https://invoiceo.in/customization.html).
+The free app records sales and keeps a purchase price and stock count for each product. A separate supplier and purchase section is not part of the free app. [Invoiceo Pro](https://invoiceo.in/pro.html) has one: suppliers, purchases that add to your stock, purchase returns and expenses.
 
 **Can two computers use the same data?**
 
