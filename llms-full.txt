@@ -2,7 +2,7 @@
 
 > Invoiceo is free, open-source (MIT) offline invoicing software for Windows, macOS and Linux (works in any country, with your own tax rates and currency), made by Madcreations (India). This file collects the main text of https://invoiceo.in/ in one place, for AI assistants and other readers.
 
-- Current version: 1.0.17, released 12 December 2026 (2026-12-12)
+- Current version: 1.0.18, released 26 December 2026 (2026-12-26)
 - Made by: Madcreations, India
 - Website: https://invoiceo.in/ (also in Tamil: https://invoiceo.in/ta.html, and Hindi: https://invoiceo.in/hi.html)
 - Price: free, with no subscription, trial or invoice limit; Invoiceo Pro (suppliers, purchases, purchase returns and expenses, for Windows 10 and 11) is ₹99, paid once (https://invoiceo.in/pro.html); custom features are a paid service, quoted per request
@@ -527,6 +527,15 @@ Real customers only, shown with their permission, in words they have approved (h
 ## Release notes
 
 Every release, newest first (https://invoiceo.in/changelog.html).
+
+### Version 1.0.18 (26 December 2026, 2026-12-26)
+
+- **Decimal tax rates stay as you type them.** A product with 2.5% tax is saved as 2.5%, and a custom item on a bill too (before, it became 25% on a product and 0% on a custom item). It is the same in Settings, reports, printed bills and the CSV import, and **2,5** is read as 2.5. If you typed a decimal rate before this version, open that product once and check its tax.
+- **Save Product says what is missing.** If a box is empty or wrong, the form moves to that box and puts the cursor in it. A new product’s Stock starts at 0, so you can save without filling it.
+- **Email and website on two more designs.** Grid Classic and Compact now print your company email and website, when these are switched on in Settings. If you had typed the email in your address to get it printed, take it out of the address so it does not print twice.
+- **The app opens even if its settings file is damaged.** A power cut can damage this small file on Windows and Linux, and then the app did not open. Now it uses the last good copy. If there is no copy, your bills, customers and products still open, and the dashboard tells you which settings to check.
+- **Prices typed with a comma.** A product price typed as **1,500** is saved as 1500.
+- Your data and settings are unchanged: this release needs no database upgrade. If you use a backup from this version on another computer, update Invoiceo there first.
 
 ### Version 1.0.17 (12 December 2026, 2026-12-12)
 

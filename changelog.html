@@ -6,18 +6,18 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <title>What’s new: release notes and version history — Invoiceo</title>
-  <meta name="description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.17, with the release dates.">
+  <meta name="description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.18, with the release dates.">
   <link rel="canonical" href="https://invoiceo.in/changelog.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Invoiceo">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="What’s new: release notes and version history — Invoiceo">
-  <meta property="og:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.17, with the release dates.">
+  <meta property="og:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.18, with the release dates.">
   <meta property="og:url" content="https://invoiceo.in/changelog.html">
   <meta property="og:image" content="https://invoiceo.in/assets/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What’s new: release notes and version history — Invoiceo">
-  <meta name="twitter:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.17, with the release dates.">
+  <meta name="twitter:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.18, with the release dates.">
   <meta name="twitter:image" content="https://invoiceo.in/assets/images/og-image.png">
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -36,9 +36,9 @@
   "@id": "https://invoiceo.in/changelog.html#webpage",
   "url": "https://invoiceo.in/changelog.html",
   "name": "What’s new: release notes and version history — Invoiceo",
-  "description": "Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.17, with the release dates.",
+  "description": "Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.18, with the release dates.",
   "inLanguage": "en",
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-26",
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://invoiceo.in/#website",
@@ -105,8 +105,20 @@
 
 <section class="page-body">
   <div class="wrap measure">
+    <article class="release" id="v1.0.18">
+      <h2>Version 1.0.18 <span class="badge badge-brand"><span>Latest</span></span></h2>
+      <p class="date"><time datetime="2026-12-26">26 December 2026</time></p>
+      <ul>
+        <li><b>Decimal tax rates stay as you type them.</b> A product with 2.5% tax is saved as 2.5%, and a custom item on a bill too (before, it became 25% on a product and 0% on a custom item). It is the same in Settings, reports, printed bills and the CSV import, and <b>2,5</b> is read as 2.5. If you typed a decimal rate before this version, open that product once and check its tax.</li>
+        <li><b>Save Product says what is missing.</b> If a box is empty or wrong, the form moves to that box and puts the cursor in it. A new product’s Stock starts at 0, so you can save without filling it.</li>
+        <li><b>Email and website on two more designs.</b> Grid Classic and Compact now print your company email and website, when these are switched on in Settings. If you had typed the email in your address to get it printed, take it out of the address so it does not print twice.</li>
+        <li><b>The app opens even if its settings file is damaged.</b> A power cut can damage this small file on Windows and Linux, and then the app did not open. Now it uses the last good copy. If there is no copy, your bills, customers and products still open, and the dashboard tells you which settings to check.</li>
+        <li><b>Prices typed with a comma.</b> A product price typed as <b>1,500</b> is saved as 1500.</li>
+        <li>Your data and settings are unchanged: this release needs no database upgrade. If you use a backup from this version on another computer, update Invoiceo there first.</li>
+      </ul>
+    </article>
     <article class="release" id="v1.0.17">
-      <h2>Version 1.0.17 <span class="badge badge-brand"><span>Latest</span></span></h2>
+      <h2>Version 1.0.17</h2>
       <p class="date"><time datetime="2026-12-12">12 December 2026</time></p>
       <ul>
         <li><b>Import product lists saved from Excel.</b> Products and Customers import now read files that Excel saves with tabs or semicolons between the columns, not only commas. Numbers typed with commas, Rs, % or a unit, such as <b>1,290.00</b>, <b>Rs 450</b>, <b>18%</b> or <b>5.00 PCS</b>, are read as numbers. Blank rows are skipped.</li>
@@ -317,7 +329,7 @@
   </div>
   <div class="foot-mark" aria-hidden="true">Invoiceo</div>
 </footer>
-<script src="assets/js/config.js?v=42caf228a1"></script>
+<script src="assets/js/config.js?v=fc9eea904f"></script>
 <script src="assets/js/site.js?v=c65526e414"></script>
 <script defer src="assets/js/christmas.js?v=22e5200e9c"></script>
 </body>
