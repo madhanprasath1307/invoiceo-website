@@ -2,7 +2,7 @@
 
 > Invoiceo is free, open-source (MIT) offline invoicing software for Windows, macOS and Linux (works in any country, with your own tax rates and currency), made by Madcreations (India). This file collects the main text of https://invoiceo.in/ in one place, for AI assistants and other readers.
 
-- Current version: 1.0.18, released 26 December 2026 (2026-12-26)
+- Current version: 1.0.19, released 27 December 2026 (2026-12-27)
 - Made by: Madcreations, India
 - Website: https://invoiceo.in/ (also in Tamil: https://invoiceo.in/ta.html, and Hindi: https://invoiceo.in/hi.html)
 - Price: free, with no subscription, trial or invoice limit; Invoiceo Pro (suppliers, purchases, purchase returns and expenses, for Windows 10 and 11) is ₹99, paid once (https://invoiceo.in/pro.html); custom features are a paid service, quoted per request
@@ -528,6 +528,14 @@ Real customers only, shown with their permission, in words they have approved (h
 ## Release notes
 
 Every release, newest first (https://invoiceo.in/changelog.html).
+
+### Version 1.0.19 (27 December 2026, 2026-12-27)
+
+- **See Invoiceo Pro inside the app (Windows).** Suppliers, Purchases and Expenses are now in the menu with a PRO tag. Click one to see what [Invoiceo Pro](https://invoiceo.in/pro.html) adds and what it costs. Only admins see them, and “Hide these three from the menu” takes them away. To bring them back, open Settings > Software Info.
+- **A window about Pro, once a day at most.** On Windows, admins see it when they open the app, after the first bill is made. Tick “Don’t show again” and it stays away.
+- **The free app stays free.** Nothing was taken out and there is no limit on bills. You never need Pro to keep using Invoiceo.
+- **Your bills stay on your computer.** The app reads the price of Pro from invoiceo.in, at most once a day. It sends nothing about you or your business to do that.
+- Your data and settings are unchanged: this release needs no database upgrade.
 
 ### Version 1.0.18 (26 December 2026, 2026-12-26)
 
