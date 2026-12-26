@@ -29,7 +29,7 @@
 
 ## Key facts
 
-- Price: free, no subscription, no invoice limit; Invoiceo Pro ₹99 paid once (bought on WhatsApp); paid customization on request
+- Price: free, no subscription, no invoice limit; Invoiceo Pro ₹99 paid once; paid customization on request
 - Not built in to the free app: GSTR-1/3B files, e-invoice, e-way bill, WhatsApp/email sending, phone app, supplier and purchase section, live sync between computers
 - Open source: MIT License
 - Platforms: Windows 10/11 (64-bit), macOS 12 or later, Linux (.deb and AppImage)
