@@ -2017,6 +2017,61 @@ section[aria-labelledby="rv-write"] h2 { font-family: var(--serif); font-weight:
 .page-head .byline { margin-top: -4px; }
 
 
+/* The Pro window on the download page (site.js, build_website.py: pro_popup): once per browser, on Windows only. */
+.ppop {
+  position: fixed; inset: 0; z-index: 100; display: flex; padding: 20px; overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(14, 8, 44, 0.66); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: dlf-fade 0.25s ease both;
+}
+.ppop-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 490fr) minmax(0, 450fr); width: min(940px, 100%); margin: auto; overflow: hidden;
+  border-radius: 30px; color: #fff; font-family: var(--font); text-align: left; animation: dlf-pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  background:
+    radial-gradient(60% 60% at 100% 0, rgba(103, 232, 249, 0.34), transparent 70%),
+    radial-gradient(60% 60% at 0 0, rgba(192, 132, 252, 0.5), transparent 72%),
+    linear-gradient(150deg, #5a3fd0 0, #2453dc 48%, #0b6f8f 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 50px 120px rgba(5, 0, 40, 0.6);
+}
+.ppop-x {
+  position: absolute; top: 18px; right: 18px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(20, 40, 120, 0.42); color: #fff; cursor: pointer; transition: background 0.2s ease;
+}
+.ppop-x:hover { background: rgba(20, 40, 120, 0.7); }
+.ppop-x svg { width: 20px; height: 20px; stroke-width: 2.6; }
+.ppop-l { padding: 38px 36px 32px 44px; }
+.ppop-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.ppop-brand img { width: 62px; height: 62px; margin: -3px 0 -3px -3px; }
+.ppop-tag { padding: 7px 15px; border-radius: 99px; background: linear-gradient(100deg, #ffd873, #ffb938); color: #4a2c00; font-size: 13.5px; line-height: 1.4; font-weight: 800; }
+.ppop h2 { font-family: var(--serif); font-weight: var(--serif-w); font-size: clamp(31px, 4.4vw, 44px); line-height: 1.06; letter-spacing: -0.015em; color: #fff; }
+.ppop-sub { margin: 10px 0 16px; font-size: 17px; line-height: 1.5; color: #e3ebff; }
+.ppop .checks { gap: 8px; margin-bottom: 18px; }
+.ppop .checks li { color: #fff; font-size: 16px; line-height: 1.45; font-weight: 600; }
+.ppop .checks li::before { background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD873' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); background-size: 17px; }
+.ppop-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; color: #e3ebff; font-size: 17px; line-height: 1.4; font-weight: 700; }
+.ppop-price s { color: #ffc2ca; font-size: 28px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; text-decoration-thickness: 3px; text-decoration-color: #ff7285; }
+.ppop-price b { color: #fff; font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+.ppop-price small { flex-basis: 100%; color: #ffd873; font-size: 14.5px; font-weight: 700; }
+.ppop .ppop-buy, .ppop .ppop-buy:hover { width: 100%; min-height: 58px; margin-top: 16px; border-color: rgba(255, 255, 255, 0.55); background: linear-gradient(180deg, #17934b, #0f7a3b); color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 14px 30px rgba(4, 40, 70, 0.34); }
+.ppop .ppop-buy:hover { background: linear-gradient(180deg, #138244, #0c6932); }
+.ppop-links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 10px; }
+.ppop-card:focus { outline: none; }
+.ppop-links a, .ppop-links button { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 0; border: 0; background: none; color: #fff; font: 700 15.5px/1.7 var(--font); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.55); text-underline-offset: 4px; cursor: pointer; }
+.ppop-links a:hover, .ppop-links button:hover { color: #fff; text-decoration-color: #fff; }
+.ppop a:focus-visible, .ppop button:focus-visible { outline: 3px solid #ffd873; outline-offset: 3px; }
+.ppop-r { position: relative; }
+.ppop-shot { position: absolute; left: 36px; right: -40px; top: 92px; bottom: 92px; overflow: hidden; border-radius: 16px; background: #f4f5f7; box-shadow: 0 24px 60px rgba(5, 10, 60, 0.45); }
+.ppop-shot img { position: absolute; left: -206px; top: -246px; width: 1290px; max-width: none; height: auto; }
+.ppop-slip { position: absolute; left: 20px; bottom: 44px; width: 318px; max-width: calc(100% - 44px); padding: 20px 22px; border-radius: 18px; background: #14234a; color: #c9d8f5; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; box-shadow: 0 28px 60px rgba(6, 12, 44, 0.6); transform: rotate(-2deg); }
+.ppop-slip p { margin-bottom: 9px; color: #fff; font-size: 15.5px; font-weight: 700; }
+.ppop-slip dl { margin: 0; }
+.ppop-slip dl div { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; }
+.ppop-slip dd { margin: 0; color: #fff; font-weight: 700; }
+.ppop-slip .minus dd { color: #7be0bd; }
+.ppop-slip .owe { align-items: baseline; margin-top: 7px; padding-top: 11px; border-top: 1.5px dashed rgba(201, 216, 245, 0.38); }
+.ppop-slip .owe dt { color: #fff; font-weight: 700; }
+.ppop-slip .owe dd { color: #ffc38a; font-size: 24px; font-weight: 800; }
+@media (max-width: 860px) { .ppop-card { grid-template-columns: 1fr; width: min(500px, 100%); } .ppop-r { display: none; } .ppop-l { padding-right: 44px; } }
+@media (max-height: 700px) { .ppop-l { padding-top: 26px; padding-bottom: 20px; } .ppop-brand { margin-bottom: 10px; } .ppop-price b { font-size: 48px; } .ppop .checks { gap: 4px; margin-bottom: 12px; } .ppop-sub { margin-bottom: 10px; } }
+
 /* Download form (site.js): an email or a phone / WhatsApp number before the first download. Not an account.
    Drawn like the rest of the site: the milestone poster's backdrop and close button, the Download and Contact
    cards' accent stripe and soft icon tile, a Fraunces title, the hero's pills and primary button, and the

@@ -633,6 +633,62 @@
     else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
+  // ── The Pro window on the download page (build_website.py: pro_popup) ──
+  // Windows computers only (Pro runs on Windows), once a day in each browser, until the end of the offer's last
+  // day in India. It waits for a quiet moment, and stays away when the visitor is already downloading.
+  // Testing on this computer: ?proPopup shows it again, on any system.
+  var PRO_SEEN = 'invoiceo-pro-popup';
+  var proTpl = document.getElementById('pro-pop');
+  var proPop = null, proFrom = null;
+  function proToday() { var d = new Date(Date.now()); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function proClose(how) {
+    if (!proPop) return;
+    track('pro_popup', { action: how });
+    document.removeEventListener('keydown', proKey, true);
+    document.documentElement.classList.remove('dlf-open');
+    proPop.remove();
+    proPop = null;
+    if (how === 'free') {
+      // To the free download: the button for this computer, in view and ready for the Enter key.
+      var free = document.querySelector('[data-platform="windows"] a[href*="releases"]') || document.getElementById('free-downloads');
+      if (free) { free.scrollIntoView({ block: 'center' }); free.focus({ preventScroll: true }); }
+    } else if (proFrom && proFrom.focus) proFrom.focus({ preventScroll: true });
+    proFrom = null;
+  }
+  function proKey(e) {
+    if (!proPop) return;
+    if (e.key === 'Escape') { e.preventDefault(); proClose('esc'); return; }
+    if (e.key !== 'Tab') return;
+    var f = proPop.querySelectorAll('button, a[href]'), first = f[0], last = f[f.length - 1];
+    if (!proPop.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && (document.activeElement === first || document.activeElement.tabIndex < 0)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function proOpen() {
+    if (gate || proPop || document.querySelector('.dl-toast, .mile')) return;
+    lsSet(PRO_SEEN, proToday());
+    proFrom = document.activeElement;
+    proPop = document.importNode(proTpl.content, true).querySelector('.ppop');
+    document.body.appendChild(proPop);
+    document.documentElement.classList.add('dlf-open');
+    proPop.addEventListener('click', function (e) {
+      if (e.target === proPop) { proClose('outside'); return; }
+      var b = e.target.closest('[data-ppop]');
+      if (!b) return;
+      var how = b.getAttribute('data-ppop');
+      if (how === 'buy' || how === 'see') track('pro_popup', { action: how });   // the link itself does the rest
+      else proClose(how);
+    });
+    document.addEventListener('keydown', proKey, true);
+    proPop.querySelector('.ppop-card').focus({ preventScroll: true });
+    track('pro_popup', { action: 'open' });
+  }
+  if (proTpl && proTpl.content) {
+    var proTest = LOCAL && /[?&]proPopup/.test(location.search);
+    var proEnds = Date.parse(proTpl.getAttribute('data-until') + 'T23:59:59+05:30');
+    if (proTest || (detected === 'windows' && Date.now() <= proEnds && lsGet(PRO_SEEN) !== proToday())) window.setTimeout(proOpen, 900);
+  }
+
   function gateOpen(a, file) {
     if (gate) return;
     gateOpener = a;
