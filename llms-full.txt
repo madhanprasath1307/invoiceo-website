@@ -398,7 +398,7 @@ This is not a sign-up: no account and no password are created, and you do not ne
 - **Why.** To help you install and set up Invoiceo, and to tell you about updates, by email or WhatsApp. We do not sell or share it with anyone, and we do not use it for advertising.
 - **Where.** In a database in our own Cloudflare account (the same small server that receives the app’s anonymous usage counts). Cloudflare’s handling is described in the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 - **How long.** Until you ask us to remove it, or at most 2 years after you last filled in the form or our last message to you, whichever is later; after that it is deleted automatically.
-- **Removing it.** Message us on [WhatsApp](https://wa.me/919025537550) at +91 90255 37550, use the [support form](https://invoiceo.in/contact.html), or write to [madhanprasat2002r@gmail.com](mailto:madhanprasat2002r@gmail.com), and we will delete it. If you only want us to stop sending messages, say so and we will.
+- **Removing it.** Message us on [WhatsApp](https://wa.me/919025537550) at +91 90255 37550, use the [support form](https://invoiceo.in/contact.html), or write to [support@invoiceo.in](mailto:support@invoiceo.in), and we will delete it. If you only want us to stop sending messages, say so and we will.
 - **In your browser.** After you fill in the form, this website notes in your browser (local storage on this site) that you did, so it does not ask again on that browser. It also notes the day the Invoiceo Pro window last opened, so you see it at most once a day. If our server cannot be reached, the download still starts, and what you typed waits in your browser until your next visit to the site, is sent once more and is then removed from your browser.
 
 ## Terms of use (summary)
@@ -443,7 +443,7 @@ These terms are governed by the laws of India.
 
 ### 10. Contact
 
-Madcreations, India · [madhanprasat2002r@gmail.com](mailto:madhanprasat2002r@gmail.com)
+Madcreations, India · [support@invoiceo.in](mailto:support@invoiceo.in)
 
 ## Customization (paid, quoted per request)
 
@@ -521,7 +521,7 @@ Real customers only, shown with their permission, in words they have approved (h
 
 ## Contact
 
-- Email: madhanprasat2002r@gmail.com
+- Email: support@invoiceo.in
 - WhatsApp, the support form, the feedback form and the customization request form are linked from https://invoiceo.in/contact.html
 - Support requests help most with: the app version (Settings → Software Info), the operating system, the steps that led to the problem, the exact message or a screenshot, and for printing problems the printer and paper size
 
