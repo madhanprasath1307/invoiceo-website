@@ -6,18 +6,18 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <title>What’s new: release notes and version history — Invoiceo</title>
-  <meta name="description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.19, with the release dates.">
+  <meta name="description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.20, with the release dates.">
   <link rel="canonical" href="https://invoiceo.in/changelog.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Invoiceo">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="What’s new: release notes and version history — Invoiceo">
-  <meta property="og:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.19, with the release dates.">
+  <meta property="og:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.20, with the release dates.">
   <meta property="og:url" content="https://invoiceo.in/changelog.html">
   <meta property="og:image" content="https://invoiceo.in/assets/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What’s new: release notes and version history — Invoiceo">
-  <meta name="twitter:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.19, with the release dates.">
+  <meta name="twitter:description" content="Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.20, with the release dates.">
   <meta name="twitter:image" content="https://invoiceo.in/assets/images/og-image.png">
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -36,9 +36,9 @@
   "@id": "https://invoiceo.in/changelog.html#webpage",
   "url": "https://invoiceo.in/changelog.html",
   "name": "What’s new: release notes and version history — Invoiceo",
-  "description": "Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.19, with the release dates.",
+  "description": "Release notes for Invoiceo, the free billing software: what changed in each version from 1.0.0 to 1.0.20, with the release dates.",
   "inLanguage": "en",
-  "dateModified": "2026-12-27",
+  "dateModified": "2026-12-28",
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://invoiceo.in/#website",
@@ -105,8 +105,20 @@
 
 <section class="page-body">
   <div class="wrap measure">
+    <article class="release" id="v1.0.20">
+      <h2>Version 1.0.20 <span class="badge badge-brand"><span>Latest</span></span></h2>
+      <p class="date"><time datetime="2026-12-28">28 December 2026</time></p>
+      <p>Bug fixes.</p>
+      <ul>
+        <li><b>Scan the same item again to add one more.</b> When a product’s barcode is saved in the SKU Code box, a second scan now makes the quantity 2, and a third makes it 3. Before, the quantity stayed 1 and the item’s window opened again after Add.</li>
+        <li><b>Delete on the Standard dashboard goes to Trash.</b> With the Standard screen layout, Delete in the dashboard’s bill list removed the bill for good. Now the bill moves to Trash, as on the Invoices page, and you can restore it from there.</li>
+        <li><b>Payment windows are easy to read.</b> In the light theme, the title and the close button of Record Payment were white on white. They now stand on a blue bar.</li>
+        <li><b>New support address.</b> Write to <a href="mailto:support@invoiceo.in">support@invoiceo.in</a>. The app shows it in Settings &gt; Software Info.</li>
+        <li>Your data and settings are unchanged: this release needs no database upgrade.</li>
+      </ul>
+    </article>
     <article class="release" id="v1.0.19">
-      <h2>Version 1.0.19 <span class="badge badge-brand"><span>Latest</span></span></h2>
+      <h2>Version 1.0.19</h2>
       <p class="date"><time datetime="2026-12-27">27 December 2026</time></p>
       <ul>
         <li><b>See Invoiceo Pro inside the app (Windows).</b> Suppliers, Purchases and Expenses are now in the menu with a PRO tag. Click one to see what <a href="pro.html">Invoiceo Pro</a> adds and what it costs. Only admins see them, and “Hide these three from the menu” takes them away. To bring them back, open Settings &gt; Software Info.</li>
@@ -340,7 +352,7 @@
   </div>
   <div class="foot-mark" aria-hidden="true">Invoiceo</div>
 </footer>
-<script src="assets/js/config.js?v=2e5eb9afe4"></script>
+<script src="assets/js/config.js?v=03853af3a0"></script>
 <script src="assets/js/site.js?v=150c9fd0a8"></script>
 <script defer src="assets/js/christmas.js?v=22e5200e9c"></script>
 </body>

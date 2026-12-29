@@ -2,7 +2,7 @@
 
 > Invoiceo is free, open-source (MIT) offline invoicing software for Windows, macOS and Linux (works in any country, with your own tax rates and currency), made by Madcreations (India). This file collects the main text of https://invoiceo.in/ in one place, for AI assistants and other readers.
 
-- Current version: 1.0.19, released 27 December 2026 (2026-12-27)
+- Current version: 1.0.20, released 28 December 2026 (2026-12-28)
 - Made by: Madcreations, India
 - Website: https://invoiceo.in/ (also in Tamil: https://invoiceo.in/ta.html, and Hindi: https://invoiceo.in/hi.html)
 - Price: free, with no subscription, trial or invoice limit; Invoiceo Pro (suppliers, purchases, purchase returns and expenses, for Windows 10 and 11) is ₹99, paid once (https://invoiceo.in/pro.html); custom features are a paid service, quoted per request
@@ -528,6 +528,15 @@ Real customers only, shown with their permission, in words they have approved (h
 ## Release notes
 
 Every release, newest first (https://invoiceo.in/changelog.html).
+
+### Version 1.0.20 (28 December 2026, 2026-12-28)
+
+Bug fixes.
+- **Scan the same item again to add one more.** When a product’s barcode is saved in the SKU Code box, a second scan now makes the quantity 2, and a third makes it 3. Before, the quantity stayed 1 and the item’s window opened again after Add.
+- **Delete on the Standard dashboard goes to Trash.** With the Standard screen layout, Delete in the dashboard’s bill list removed the bill for good. Now the bill moves to Trash, as on the Invoices page, and you can restore it from there.
+- **Payment windows are easy to read.** In the light theme, the title and the close button of Record Payment were white on white. They now stand on a blue bar.
+- **New support address.** Write to [support@invoiceo.in](mailto:support@invoiceo.in). The app shows it in Settings > Software Info.
+- Your data and settings are unchanged: this release needs no database upgrade.
 
 ### Version 1.0.19 (27 December 2026, 2026-12-27)
 
