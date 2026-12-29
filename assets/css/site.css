@@ -333,6 +333,7 @@ code {
 }
 .step:hover .step-num { background: var(--brand); color: #fff; }
 .step div { display: flex; flex-direction: column; gap: 4px; }
+.step .window-bar { flex-direction: row; gap: 7px; }
 .step h3 { font-size: 18px; line-height: 1.45; font-weight: 700; }
 .step p { font-size: 14px; line-height: 1.6; }
 
@@ -2853,3 +2854,54 @@ body:has(.pro-hero) .site-header { --p: 1 !important; }
 @keyframes pickDriftB { to { translate: -52% -58%; scale: 1.1; } }
 @keyframes pickTurn { to { rotate: 360deg; } }
 @keyframes pickShine { 0% { translate: -120% 0; } 26%, 100% { translate: 320% 0; } }
+
+/* ══ Free GST billing software: the sample bill with numbered pins, and the switch between CGST + SGST and IGST.
+   The switch is two radio buttons, so it works without a script. ══ */
+.gst-hero .cta-row { margin-top: 4px; }
+.gst-r { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.gst-switch { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin: 32px auto 28px; color: var(--ink); font-weight: 700; }
+.gst-switch > div { display: flex; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line-2); }
+.gst-switch label { min-height: 44px; display: flex; align-items: center; padding: 8px 20px; border-radius: 999px; cursor: pointer; color: var(--body); transition: background-color 0.2s ease, color 0.2s ease; }
+.gst-switch label:hover { color: var(--brand-dark); }
+#gst-same:checked ~ .gst-switch label[for="gst-same"], #gst-other:checked ~ .gst-switch label[for="gst-other"] { background: var(--brand); color: #fff; }
+#gst-same:focus-visible ~ .gst-switch label[for="gst-same"], #gst-other:focus-visible ~ .gst-switch label[for="gst-other"] { outline: 3px solid var(--brand); outline-offset: 3px; }
+#gst-same:checked ~ .gst-grid .gst-bill-other, #gst-other:checked ~ .gst-grid .gst-bill-same,
+#gst-same:checked ~ .gst-grid .gst-sum-other, #gst-other:checked ~ .gst-grid .gst-sum-same { display: none; }
+.gst-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.gst-paper { position: sticky; top: calc(var(--header) + 24px); }
+.gst-bill { position: relative; margin: 0; aspect-ratio: 1240 / 1400; border-radius: 10px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-window); }
+.gst-bill a { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; }
+.gst-bill img { display: block; width: 100%; height: auto; }
+.gst-pins { position: absolute; inset: 0; pointer-events: none; }
+.gst-pin { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #fff; font: 800 13px/1 var(--font); box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(15, 23, 42, 0.25); transition: transform 0.2s ease; }
+.gst-sum { margin: 16px 0 0; text-align: center; color: var(--ink); font-size: 17px; }
+.gst-sum small { display: block; margin-top: 2px; font-size: 14.5px; color: var(--body); }
+.gst-needs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.gst-needs li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 13px 14px 13px 10px; border-radius: 14px; border-bottom: 1px solid rgba(20, 35, 74, 0.10); transition: background-color 0.2s ease; }
+.gst-needs li:last-child { border-bottom: 0; }
+.gst-n { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--brand-tint); color: var(--brand-dark); font-size: 13px; }
+.gst-needs h3 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--ink); }
+.gst-needs p { margin-top: 2px; font-size: 15px; line-height: 1.5; }
+.gst-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(20, 35, 74, 0.14); }
+.gst-notes p { font-size: 15px; line-height: 1.6; }
+.gst-more { max-width: 46em; margin-inline: auto; }
+.gst-report { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+/* Pointing at a line lights up its pin on the bill. */
+@media (hover: hover) {
+  .gst-needs li:hover { background: #fff; }
+  .gst-needs li:hover .gst-n { background: var(--brand); color: #fff; }
+  .gst-grid:has(li[data-n="1"]:hover) .gst-pin[data-n="1"], .gst-grid:has(li[data-n="2"]:hover) .gst-pin[data-n="2"],
+  .gst-grid:has(li[data-n="3"]:hover) .gst-pin[data-n="3"], .gst-grid:has(li[data-n="4"]:hover) .gst-pin[data-n="4"],
+  .gst-grid:has(li[data-n="5"]:hover) .gst-pin[data-n="5"], .gst-grid:has(li[data-n="6"]:hover) .gst-pin[data-n="6"],
+  .gst-grid:has(li[data-n="7"]:hover) .gst-pin[data-n="7"], .gst-grid:has(li[data-n="8"]:hover) .gst-pin[data-n="8"],
+  .gst-grid:has(li[data-n="9"]:hover) .gst-pin[data-n="9"], .gst-grid:has(li[data-n="10"]:hover) .gst-pin[data-n="10"] { transform: scale(1.5); }
+}
+@media (max-width: 900px) {
+  .gst-grid, .gst-report { grid-template-columns: minmax(0, 1fr); }
+  .gst-paper { position: static; max-width: 620px; width: 100%; margin-inline: auto; }
+  .gst-notes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (max-width: 560px) {
+  .gst-pin { width: 20px; height: 20px; margin: -10px 0 0 -10px; font-size: 11px; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(15, 23, 42, 0.25); }
+  .gst-switch label { padding: 8px 16px; font-size: 15px; }
+}

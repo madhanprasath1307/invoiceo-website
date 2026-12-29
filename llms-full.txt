@@ -53,7 +53,7 @@ Free billing software that works offline. Create invoices, quotations and receip
 
 - Your GSTIN and your customer’s on every invoice
 - HSN/SAC codes per product
-- CGST + SGST or IGST worked out for you
+- [CGST + SGST or IGST worked out for you](https://invoiceo.in/free-gst-billing-software.html)
 - Tax Invoice or Bill of Supply titles
 - Your UPI QR code printed on the bill
 
@@ -274,7 +274,7 @@ Only a few anonymous usage counts, so we know how many people use the app: when 
 
 **Can I use Invoiceo for GST billing?**
 
-Yes. You can add your GSTIN and your customers’ GSTINs, HSN/SAC codes and tax rates per product or for the whole invoice. Invoices show CGST and SGST, or IGST for sales to another state, and you can choose titles such as Tax Invoice or Bill of Supply. Invoiceo helps you prepare correct invoices; for filing returns, please follow your accountant’s advice.
+Yes. You can add your GSTIN and your customers’ GSTINs, HSN/SAC codes and tax rates per product or for the whole invoice. Invoices show CGST and SGST, or IGST for sales to another state, and you can choose titles such as Tax Invoice or Bill of Supply. [See a sample GST bill and the set-up steps](https://invoiceo.in/free-gst-billing-software.html). Invoiceo helps you prepare correct invoices; for filing returns, please follow your accountant’s advice.
 
 **Can I use it in my country?**
 
