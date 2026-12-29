@@ -34,7 +34,6 @@ html:not(.xm) :is(.xm-hang, .xm-sky, .xm-ground, .xm-side, .xm-greet, .auto-road
 /* text that sits straight on a dark band */
 .xm .facts-strip.is-marquee { -webkit-mask: none; mask: none; }
 .xm-home #download > .wrap > .h3, .xm-home #download > .wrap > h3 { color: var(--fg); } .xm-home #download > .wrap > p, .xm-home #download > .wrap > p a, .xm-home #download #free-downloads ~ p, .xm-home #download #free-downloads ~ p a, .xm-home #download .mt-3 > p, .xm-home #download .mt-3 > p a { color: var(--tx); }
-.xm-home #download .plan .small a { color: var(--brand); }
 .xm .cta-band .lead a { color: #fff; }
 .xm .site-footer { --ft: #fff; } .xm .site-footer p, .xm .site-footer .foot ul a, .xm .site-footer .foot-bottom, .xm .site-footer .foot-bottom p a { color: var(--ft); }
 .xm-home #download #free-downloads ~ * .muted, .xm-home #download p.muted, .xm-home #download p.muted a { color: var(--tx); }
@@ -88,7 +87,7 @@ html:not(.xm) :is(.xm-hang, .xm-sky, .xm-ground, .xm-side, .xm-greet, .auto-road
 .xm-home #download { --bg: linear-gradient(180deg, #2a1060, #5b1a7c); --fg: #fff; --tx: #f3dcff; --ac: #ffd54a; }
 .xm1 .cta-section { --bg: #5b1a7c; } .xm1 .cta-band { background: linear-gradient(115deg, #c01262, #d8352f 74%, #ee6a2c); box-shadow: none; }
 .xm-home #why .card:nth-child(1) { background: #fff; } .xm-home #why .card { border: 0; } .xm-home #why .card:nth-child(2) { background: #ffd9e8; } .xm-home #why .card:nth-child(3) { background: #cdf7f1; } .xm-home #why .card:nth-child(4) { background: #e6d8ff; } .xm-home #why .card:nth-child(5) { background: #d6f5d9; } .xm-home #why .card:nth-child(6) { background: #ffe0d2; }
-.xm1 .card, .xm1 .group-card, .xm1 .usecase, .xm1 .plan, .xm1 .dl-card { border-color: transparent; }
+.xm1 .card, .xm1 .group-card, .xm1 .usecase, .xm1 .dl-card { border-color: transparent; }
 .xm1 .site-footer { background: #1c0c44; border: 0; padding-top: 150px; } .xm1 .xm-foot-art { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 150px; background: #5b1a7c; }
  .xm1 .foot h2 { color: #ffd54a; }
 @media (max-width: 1300px) { .lantern:nth-of-type(4), .lantern:nth-of-type(7) { display: none; } }
